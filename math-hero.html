@@ -11,7 +11,7 @@
 :root{
   --sky:#BCE2F0; --sky2:#E6F5FA; --grass:#86C46A; --grass2:#5FA548;
   --ink:#2A2840; --paper:#FFFDF5; --muted:#6B6880;
-  --pop:#FF6A45; --gold:#FFC23A; --good:#2FA36B; --bad:#E2483D; --line:#2A2840;
+  --pop:#FF6A45; --gold:#FFC23A; --good:#2FA36B; --bad:#E2483D; --line:#2A2840; --redteam:#E0453A; --blueteam:#3A74D8;
   --display:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
   --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
   color-scheme:light;
@@ -54,6 +54,21 @@ button:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
 .levels button[aria-pressed="true"] .ex{background:var(--paper)}
 @media (max-width:620px){.levels{grid-template-columns:repeat(2,1fr)}.levels button:last-child:nth-child(odd){grid-column:span 2}}
 .go.alt{background:var(--paper);color:var(--ink)}
+.teams{display:flex;gap:8px}
+.tm{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 12px;font-family:var(--display);color:#fff;border:2px solid var(--line);transition:transform .2s}
+.tm.red{background:var(--redteam)} .tm.blue{background:var(--blueteam)}
+.tm b{font-weight:400;font-size:1.25em;font-variant-numeric:tabular-nums}
+.tm.on{outline:3px solid var(--gold);outline-offset:2px;transform:scale(1.08)}
+.turn{align-self:center;font-family:var(--display);color:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 16px;font-size:20px}
+.turn.red{background:var(--redteam)} .turn.blue{background:var(--blueteam)}
+.qcard.red{border-color:var(--redteam);border-width:6px}
+.qcard.blue{border-color:var(--blueteam);border-width:6px}
+.teamresult{display:flex;align-items:center;gap:16px}
+.teamresult .tm{flex-direction:column;border-radius:16px;padding:10px 26px;gap:0}
+.teamresult .tm span{font-size:18px}
+.teamresult .tm b{font-size:46px;line-height:1.1}
+.teamresult .tm.win{outline:5px solid var(--gold);outline-offset:3px;transform:scale(1.08)}
+.teamresult .vs{font-family:var(--display);font-size:40px;color:var(--ink)}
 .q.long{font-size:clamp(30px,8.5vw,50px)}
 .q .ans{cursor:pointer}
 .q .ans.active{background:#FFF1C9;border-bottom-color:var(--pop)}
@@ -150,6 +165,8 @@ button:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
   .msg{font-size:2.6vh}
   .hint{font-size:3.2vh} .hint-note{font-size:2.2vh}
   .keypad{margin-top:auto;gap:1.2vh}
+  .turn{font-size:2.8vh;padding:.6vh 1.4vw} .teams{gap:1vw} .tm{font-size:2.6vh}
+  .teamresult .tm span{font-size:2.6vh} .teamresult .tm b{font-size:8vh} .teamresult .vs{font-size:6vh}
   .keypad button{font-size:4.2vh;padding:1.2vh 0;border-radius:1.6vh}
   .keypad .del{font-size:2.6vh}
   .keypad .atk{font-size:3.4vh}
@@ -180,6 +197,13 @@ button:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
         <p class="label">選擇等級</p>
         <div class="levels" id="levelPick"></div>
       </div>
+      <div>
+        <p class="label">遊戲方式</p>
+        <div class="seg" id="playPick">
+          <button data-v="solo" aria-pressed="true">個人練習</button>
+          <button data-v="team">分組比賽（紅隊、藍隊輪流答）</button>
+        </div>
+      </div>
       <div id="modeBox">
         <p class="label">加減題型</p>
         <div class="seg" id="modePick">
@@ -197,6 +221,7 @@ button:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
     <div class="wrap">
       <div class="topbar">
         <span class="stage" id="stageLabel">第 1 關</span>
+        <span class="teams" id="teams" hidden><span class="tm red">紅隊 <b id="scR">0</b></span><span class="tm blue">藍隊 <b id="scB">0</b></span></span>
         <button class="quit" id="quitBtn">回到選單</button>
       </div>
       <div class="arena" id="arena">
@@ -210,7 +235,8 @@ button:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
           <div id="foeBox"></div>
         </div>
       </div>
-      <div class="card qcard">
+      <div class="card qcard" id="qcard">
+        <div class="turn" id="turn" hidden></div>
         <div class="q" id="q"></div>
         <p class="msg" id="msg">輸入答案，按「攻擊」！</p>
         <div id="hintBox" hidden>
@@ -227,6 +253,11 @@ button:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
     <div class="card result">
       <div id="resultArt"></div>
       <h2 id="resultTitle">勝利！</h2>
+      <div class="teamresult" id="teamResult" hidden>
+        <div class="tm red"><span>紅隊</span><b id="rR">0</b></div>
+        <div class="vs">:</div>
+        <div class="tm blue"><span>藍隊</span><b id="rB">0</b></div>
+      </div>
       <p id="resultText" style="margin:0"></p>
       <div class="stats">
         <div><b id="sCorrect">0</b><span>答對題數</span></div>
@@ -407,7 +438,8 @@ function beep(freqs,dur=.09,type='square',vol=.05){
 /* ---------- state ---------- */
 const $=id=>document.getElementById(id);
 const S = {hero:'fox', mode:'mix', level:1, stage:0, foeHp:0, hearts:MAX_HEARTS, combo:0, best:0, right:0, total:0,
-  q:null, input:['',''], field:0, locked:false, waiting:false};
+  q:null, input:['',''], field:0, locked:false, waiting:false, team:false, score:[0,0], turn:0};
+const TEAM=['紅隊','藍隊'], TEAMC=['red','blue'];
 let cleared={};
 try{ cleared = JSON.parse(localStorage.getItem('mathHeroCleared')||'{}') || {}; }catch(e){ cleared={}; }
 function saveCleared(){ try{ localStorage.setItem('mathHeroCleared', JSON.stringify(cleared)); }catch(e){} }
@@ -431,6 +463,7 @@ function seg(id,key,num){
   });
 }
 seg('heroPick','hero'); seg('modePick','mode'); seg('levelPick','level',true);
+$('playPick').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; S.team=b.dataset.v==='team'; $('playPick').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); beep([660],.05); });
 
 function show(id){ ['start','battle','result'].forEach(s=>$(s).hidden = s!==id); window.scrollTo(0,0); }
 
@@ -477,7 +510,8 @@ function renderAns(){
 
 /* battle flow */
 function startGame(){
-  Object.assign(S,{stage:0,hearts:MAX_HEARTS,combo:0,best:0,right:0,total:0,waiting:false});
+  Object.assign(S,{stage:0,hearts:MAX_HEARTS,combo:0,best:0,right:0,total:0,waiting:false,score:[0,0],turn:0});
+  $('teams').hidden=!S.team; $('turn').hidden=!S.team; $('qcard').classList.remove('red','blue');
   const h=HEROES[S.hero];
   $('heroName').textContent=h.name;
   $('heroBox').innerHTML=`<div class="fighter" id="heroEl">${h.svg()}</div>`;
@@ -499,6 +533,13 @@ function updateBars(){
 }
 function nextQuestion(){
   S.q=makeQuestion(S.level,S.mode); S.input=['','']; S.field=0; S.locked=false;
+  if(S.team){
+    S.turn=S.total%2;
+    $('qcard').classList.remove('red','blue'); $('qcard').classList.add(TEAMC[S.turn]);
+    const t=$('turn'); t.className='turn '+TEAMC[S.turn]; t.textContent=`輪到${TEAM[S.turn]}作答`;
+    $('scR').textContent=S.score[0]; $('scB').textContent=S.score[1];
+    document.querySelectorAll('#teams .tm').forEach((x,i)=>x.classList.toggle('on',i===S.turn));
+  }
   const hasRem = S.q.rem!==undefined;
   $('q').innerHTML = `<span>${S.q.text}</span><span>=</span><span class="ans empty" id="ans0" data-field="0"></span>`
     + (hasRem ? `<span class="rem-label">餘</span><span class="ans empty" id="ans1" data-field="1"></span>` : '');
@@ -522,11 +563,12 @@ function submit(){
   const heroEl=$('heroEl'), foeEl=$('foeEl');
   if(ok){
     S.right++; S.combo++; S.best=Math.max(S.best,S.combo);
+    if(S.team){ S.score[S.turn]++; $('scR').textContent=S.score[0]; $('scB').textContent=S.score[1]; }
     const dmg = S.combo>=3 ? 2 : 1;
     S.foeHp=Math.max(0,S.foeHp-dmg);
     anim(heroEl,'lunge-r'); setTimeout(()=>{anim(foeEl,'hit'); floatText(dmg===2?'暴擊 −2':'−1','foe');},180);
     beep(dmg===2?[784,988,1319]:[659,880],.08);
-    setMsg(dmg===2?`答對了！連擊暴擊，造成 2 點傷害！`:`答對了！${q.text} = ${answerText(q)}`,'good');
+    setMsg((S.team?`${TEAM[S.turn]}得 1 分！`:'')+(dmg===2?`答對了！連擊暴擊，造成 2 點傷害！`:`答對了！${q.text} = ${answerText(q)}`),'good');
     updateBars();
     if(S.foeHp<=0){
       setTimeout(()=>{ anim(foeEl,'faint'); beep([523,659,784,1047],.12,'triangle',.07); setMsg(`打倒了${STAGES[S.stage].name}！`,'good'); },500);
@@ -536,7 +578,7 @@ function submit(){
     S.combo=0; S.hearts--;
     anim(foeEl,'lunge-l'); setTimeout(()=>{anim(heroEl,'hit'); floatText('♥ −1','me','heal');},180);
     beep([220,165],.14,'sawtooth',.05);
-    setMsg(`哎呀！正確答案是 ${answerText(q)}`,'bad');
+    setMsg((S.team?`${TEAM[S.turn]}沒答對。`:'')+`哎呀！正確答案是 ${answerText(q)}`,'bad');
     $('hint').textContent=q.vert; $('hint').hidden = !q.vert;
     $('hintNote').textContent=q.note; $('hintBox').hidden=false;
     updateBars();
@@ -557,6 +599,13 @@ function finish(win){
   $('resultText').textContent = win
     ? `${HEROES[S.hero].name}學會了「${L.title}」，打倒了所有怪獸！`
     : `你在「${L.title}」打到第 ${S.stage+1} 隻怪獸${STAGES[S.stage].name}，再挑戰一次吧！`;
+  $('teamResult').hidden=!S.team;
+  if(S.team){
+    const [a,b]=S.score, w=a===b?-1:(a>b?0:1);
+    $('rR').textContent=a; $('rB').textContent=b;
+    $('teamResult').querySelectorAll('.tm').forEach((t,i)=>t.classList.toggle('win',i===w));
+    $('resultText').textContent = (win?'兩隊合力打倒了所有怪獸！':`兩隊一起打到第 ${S.stage+1} 隻怪獸。`) + (w<0?'兩隊答對一樣多，平手！':`${TEAM[w]}答對比較多，${TEAM[w]}獲勝！`);
+  }
   $('sCorrect').textContent=`${S.right}/${S.total}`;
   $('sRate').textContent = S.total? Math.round(S.right/S.total*100)+'%' : '0%';
   $('sCombo').textContent=S.best;

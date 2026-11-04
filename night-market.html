@@ -11,7 +11,7 @@
 :root{
   --night:#1F2340; --night2:#2B3159; --lantern:#E8483A; --glow:#FFB547;
   --paper:#FFF8EA; --wood:#B9753F; --wood2:#8C5228; --ink:#2B2236; --muted:#7A6F80;
-  --good:#2E9E62; --bad:#D9443A; --line:#2B2236;
+  --good:#2E9E62; --bad:#D9443A; --line:#2B2236; --redteam:#E0453A; --blueteam:#3A74D8;
   --display:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
   --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
   color-scheme:dark;
@@ -49,6 +49,27 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 .levels button[aria-pressed="true"]{background:var(--glow);box-shadow:0 4px 0 var(--line);transform:translateY(-2px)}
 .levels button[aria-pressed="true"] small,.levels button[aria-pressed="true"] .lv{color:var(--ink)}
 @media (max-width:600px){.levels{grid-template-columns:1fr}.hero{aspect-ratio:4/3}}
+.side{display:flex;flex-direction:column;gap:12px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modes button{background:var(--night2);color:var(--paper);border:3px solid rgba(255,248,234,.35);border-radius:14px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0}
+.modes b{font-weight:400;font-size:19px}
+.modes small{font-family:var(--body);font-size:13px;opacity:.85;line-height:1.45}
+.modes button[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--line);box-shadow:0 4px 0 #000}
+.teams{display:flex;gap:8px}
+.tm{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 12px;font-family:var(--display);color:#fff;border:2px solid var(--line);transition:transform .2s}
+.tm.red{background:var(--redteam)} .tm.blue{background:var(--blueteam)}
+.tm b{font-weight:400;font-size:1.25em;font-variant-numeric:tabular-nums}
+.tm.on{outline:3px solid var(--glow);outline-offset:2px;transform:scale(1.08)}
+.turn{align-self:flex-start;font-family:var(--display);color:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 16px;font-size:20px}
+.turn.red{background:var(--redteam)} .turn.blue{background:var(--blueteam)}
+.panel.red{border-color:var(--redteam);border-width:6px}
+.panel.blue{border-color:var(--blueteam);border-width:6px}
+.teamresult{display:flex;align-items:center;gap:16px}
+.teamresult .tm{flex-direction:column;border-radius:16px;padding:10px 26px;gap:0}
+.teamresult .tm span{font-size:18px}
+.teamresult .tm b{font-size:46px;line-height:1.1}
+.teamresult .tm.win{outline:5px solid var(--glow);outline-offset:3px;transform:scale(1.08)}
+.teamresult .vs{font-family:var(--display);font-size:40px;color:var(--ink)}
 .how{background:var(--night2);border:2px dashed rgba(255,248,234,.3);border-radius:14px;padding:12px 16px;line-height:1.7;font-size:15px;margin:0}
 
 /* ---------- play ---------- */
@@ -136,8 +157,13 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 @media (orientation:landscape) and (min-width:900px) and (min-height:480px){
   body{padding-block:1.6vh}
   .wrap{max-width:min(1800px,100%)}
-  #start{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:1fr auto auto;gap:2vh 1.6vw;height:calc(100vh - 3.2vh);height:calc(100dvh - 3.2vh)}
-  #start .hero{grid-row:1 / 4;aspect-ratio:auto;height:100%}
+  #start{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:2vh 1.6vw;height:calc(100vh - 3.2vh);height:calc(100dvh - 3.2vh)}
+  #start .hero{aspect-ratio:auto;height:100%}
+  #start .side{min-height:0;overflow:auto;gap:1.6vh}
+  .side > .how{margin-top:auto}
+  .modes{gap:1.2vh} .modes button{padding:1.4vh 1vw} .modes b{font-size:2.8vh} .modes small{font-size:1.8vh}
+  .teams{gap:1vw} .turn{font-size:2.8vh;padding:.6vh 1.4vw}
+  .teamresult .tm span{font-size:2.6vh} .teamresult .tm b{font-size:8vh} .teamresult .vs{font-size:6vh}
   #start .levels{grid-template-columns:1fr;align-content:start;gap:1.4vh}
   #start .levels button{padding:1.6vh 1.2vw}
   .levels b{font-size:3.2vh} .levels small{font-size:2vh} .levels .lv{font-size:1.7vh}
@@ -188,9 +214,15 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
       <div class="title"><h1>夜市小老闆</h1><span class="sub">算總價、找零錢，讓每位客人開心回家</span></div>
       <img class="boss" id="heroBoss" alt="">
     </div>
-    <div class="levels" id="levelPick"></div>
-    <p class="how">玩法：客人點餐並付錢，你要算出總共多少錢，再從錢箱拿出硬幣和鈔票找錢。每關有 10 位客人，算對就能得到一顆星星。</p>
-    <button class="btn red" id="startBtn" style="font-size:24px">開店囉！</button>
+    <div class="side">
+      <div class="levels" id="levelPick"></div>
+      <div class="modes" id="modePick">
+        <button data-m="solo" aria-pressed="true"><b>個人練習</b><small>一個人，或全班一起想答案</small></button>
+        <button data-m="team" aria-pressed="false"><b>分組比賽</b><small>紅隊、藍隊輪流服務客人，比比看誰分數高</small></button>
+      </div>
+      <p class="how">玩法：客人點餐並付錢，你要算出總共多少錢，再從錢箱拿出硬幣和鈔票找錢。每關有 10 位客人，總價和找錢都算對，就能得到一顆星星。</p>
+      <button class="btn red" id="startBtn" style="font-size:24px">開店囉！</button>
+    </div>
   </section>
 
   <!-- PLAY -->
@@ -198,6 +230,7 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
     <div class="hud">
       <span id="hudLv">第 1 級</span>
       <span>第 <b id="hudN">1</b> / 10 位客人　<span class="stars" id="hudStars"></span></span>
+      <span class="teams" id="teams" hidden><span class="tm red">紅隊 <b id="scR">0</b></span><span class="tm blue">藍隊 <b id="scB">0</b></span></span>
       <button class="menu" id="menuBtn">回到選單</button>
     </div>
     <div class="scene" id="scene">
@@ -205,6 +238,7 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
       <div class="counter" id="counter"></div>
     </div>
     <div class="panel" id="panel">
+      <div class="turn" id="turn" hidden></div>
       <!-- step: total -->
       <div id="stepTotal" hidden>
         <div class="step"><span class="badge">步驟 1</span><span class="ask">總共多少錢？</span></div>
@@ -235,8 +269,13 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
       <img id="resultImg" alt="">
       <h2 id="resultTitle">打烊囉！</h2>
       <div class="bigstars" id="resultStars"></div>
+      <div class="teamresult" id="teamResult" hidden>
+        <div class="tm red"><span>紅隊</span><b id="rR">0</b></div>
+        <div class="vs">:</div>
+        <div class="tm blue"><span>藍隊</span><b id="rB">0</b></div>
+      </div>
       <p id="resultText" style="margin:0"></p>
-      <div class="stats">
+      <div class="stats" id="soloStats">
         <div><b id="sStars">0</b><span>滿意的客人</span></div>
         <div><b id="sMoney">0</b><span>今天營業額（元）</span></div>
         <div><b id="sBest">0</b><span>最多連續答對</span></div>
@@ -330,7 +369,8 @@ const clink=()=>beep([1760,2349],.05,'sine',.04);
 
 /* ---------- state ---------- */
 const $=id=>document.getElementById(id);
-const S={level:1,n:0,stars:0,money:0,streak:0,bestStreak:0,order:null,input:'',tray:[],phase:'',miss:false};
+const S={level:1,n:0,stars:0,money:0,streak:0,bestStreak:0,order:null,input:'',tray:[],phase:'',miss:false,team:false,score:[0,0],turn:0};
+const TEAM=['紅隊','藍隊'], TEAMC=['red','blue'];
 let cleared={}; try{cleared=JSON.parse(localStorage.getItem('nightMarketCleared')||'{}')||{};}catch(e){}
 
 /* ---------- start ---------- */
@@ -342,6 +382,7 @@ function renderLevels(){
 }
 renderLevels();
 $('levelPick').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; S.level=Number(b.dataset.v); renderLevels(); beep([660],.05);});
+$('modePick').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; S.team=b.dataset.m==='team'; $('modePick').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); beep([660],.05);});
 function show(id){['start','play','result'].forEach(s=>$(s).hidden=s!==id); window.scrollTo(0,0);}
 
 /* keypad + drawer */
@@ -361,14 +402,21 @@ document.addEventListener('keydown',e=>{
 
 /* ---------- game flow ---------- */
 function startGame(){
-  Object.assign(S,{n:0,stars:0,money:0,streak:0,bestStreak:0});
+  Object.assign(S,{n:0,stars:0,money:0,streak:0,bestStreak:0,score:[0,0],turn:0});
+  $('teams').hidden=!S.team; $('hudStars').hidden=S.team; $('turn').hidden=!S.team;
   $('hudLv').textContent=`第 ${S.level} 級・${LEVELS[S.level-1].title}`;
   show('play'); nextCustomer(); beep([523,659,784],.1);
 }
-function renderHud(){ $('hudN').textContent=Math.min(S.n,ROUND); $('hudStars').textContent='★'.repeat(S.stars); }
+function renderHud(){
+  $('hudN').textContent=Math.min(S.n,ROUND); $('hudStars').textContent='★'.repeat(S.stars);
+  $('scR').textContent=S.score[0]; $('scB').textContent=S.score[1];
+  document.querySelectorAll('#teams .tm').forEach((t,i)=>t.classList.toggle('on', S.team && i===S.turn));
+}
 function nextCustomer(){
   S.n++; if(S.n>ROUND){ finish(); return; }
   const o=makeOrder(S.level); o.change=o.paid-o.total; S.order=o; S.input=''; S.tray=[]; S.miss=false;
+  $('panel').classList.remove('red','blue');
+  if(S.team){ S.turn=(S.n-1)%2; $('panel').classList.add(TEAMC[S.turn]); const t=$('turn'); t.className='turn '+TEAMC[S.turn]; t.textContent=`輪到${TEAM[S.turn]}當老闆`; }
   renderHud();
   $('cust').src=img(o.cust.k); const c=$('custwrap'); c.className='custwrap'; void c.offsetWidth; c.classList.add('enter');
   const list=o.items.map(i=>`${i.name}${i.qty>1?` ${i.qty} 份`:''}`).join('、');
@@ -440,15 +488,21 @@ function giveChange(){
     }
     S.phase='done';
     const star=!S.miss;
-    if(star){ S.stars++; S.streak++; S.bestStreak=Math.max(S.bestStreak,S.streak); } else S.streak=0;
+    if(star){ S.stars++; S.streak++; S.bestStreak=Math.max(S.bestStreak,S.streak); if(S.team) S.score[S.turn]++; } else S.streak=0;
     S.money+=o.total;
-    beep(star?[784,988,1319]:[659,784]); anim('happy'); floatText(star?'★ 謝謝老闆！':'謝謝老闆！');
-    setMsg(star?`找對了！${o.paid} − ${o.total} = ${o.change}，客人很滿意。`:`找錢正確！下次總價也要算對才能拿到星星喔。`,'good');
+    beep(star?[784,988,1319]:[659,784]); anim('happy');
+    if(S.team){
+      floatText(star?`${TEAM[S.turn]} +1`:'謝謝老闆！');
+      setMsg(star?`${TEAM[S.turn]}找對了，得 1 分！${o.paid} − ${o.total} = ${o.change}。`:`${TEAM[S.turn]}找錢正確，但總價算錯了，這題沒有得分。`,'good');
+    } else {
+      floatText(star?'★ 謝謝老闆！':'謝謝老闆！');
+      setMsg(star?`找對了！${o.paid} − ${o.total} = ${o.change}，客人很滿意。`:`找錢正確！下次總價也要算對才能拿到星星喔。`,'good');
+    }
     if(!S.miss) $('explain').hidden=true;
   } else {
     S.phase='done'; S.miss=true; S.streak=0; S.money+=o.total;
     beep([220,175],.14,'sawtooth',.04); anim('sad');
-    setMsg(got>o.change?`找太多了！你給了 ${got} 元。`:`找太少了！你只給了 ${got} 元。`,'bad');
+    setMsg((S.team?`${TEAM[S.turn]}沒有得分。`:'')+(got>o.change?`找太多了！你給了 ${got} 元。`:`找太少了！你只給了 ${got} 元。`),'bad');
     $('explain').innerHTML=`要找 <b>${o.paid} − ${o.total} = ${o.change}</b> 元，可以這樣找：${coinsHTML(ideal)}`;
     $('explain').hidden=false;
   }
@@ -467,6 +521,17 @@ function finish(){
   const st=S.stars;
   cleared[S.level]=Math.max(cleared[S.level]||0,st); try{localStorage.setItem('nightMarketCleared',JSON.stringify(cleared));}catch(e){}
   renderLevels();
+  $('teamResult').hidden=!S.team; $('soloStats').hidden=S.team; $('resultStars').hidden=S.team;
+  if(S.team){
+    const [a,b]=S.score, w=a===b?-1:(a>b?0:1);
+    $('rR').textContent=a; $('rB').textContent=b;
+    $('teamResult').querySelectorAll('.tm').forEach((t,i)=>t.classList.toggle('win',i===w));
+    $('resultImg').src=img('boss');
+    $('resultTitle').textContent = w<0?'平手！':`${TEAM[w]}獲勝！`;
+    $('resultText').textContent = w<0?'兩隊一樣厲害，再比一場分出勝負吧！':`${TEAM[w]}比${TEAM[1-w]}多服務好 ${Math.abs(a-b)} 位客人。今天營業額 ${S.money} 元，兩隊都辛苦了！`;
+    beep([523,659,784,1047,1319],.13);
+    return;
+  }
   $('resultImg').src=img(st>=7?'boss':'grandma');
   $('resultTitle').textContent = st===10?'完美營業！':st>=7?'生意興隆！':st>=4?'打烊囉！':'明天再加油！';
   $('resultStars').textContent='★'.repeat(st)+'☆'.repeat(ROUND-st);
