@@ -87,16 +87,16 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 @keyframes hop{50%{transform:translateY(-8%)}}
 .custwrap.sad{animation:shake .4s ease 2}
 @keyframes shake{25%{transform:translateX(-4%)}75%{transform:translateX(4%)}}
-.bubble{position:absolute;right:86%;top:4%;width:max-content;max-width:min(46vw,360px);background:var(--paper);color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:8px 12px;font-family:var(--display);font-size:clamp(13px,3.3vw,21px);line-height:1.35;box-shadow:0 4px 0 var(--line)}
+.bubble{position:absolute;right:100%;margin-right:6px;top:4%;width:max-content;max-width:min(46vw,360px);background:var(--paper);color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:8px 12px;font-family:var(--display);font-size:clamp(13px,3.3vw,21px);line-height:1.35;box-shadow:0 4px 0 var(--line)}
 .bubble::after{content:"";position:absolute;right:-17px;top:22px;border:8px solid transparent;border-left:14px solid var(--line)}
 .bubble::before{content:"";position:absolute;right:-11px;top:24px;border:6px solid transparent;border-left:10px solid var(--paper);z-index:1}
 .bubble .pay{color:var(--lantern)}
-.counter{position:absolute;left:2%;right:2%;bottom:3%;height:30%;display:flex;align-items:flex-end;justify-content:flex-start;gap:2%}
+.counter{position:absolute;left:2%;right:2%;bottom:3%;height:30%;display:flex;align-items:flex-end;justify-content:center;gap:2%}
 .food{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .food img{height:78%;width:auto;max-width:none;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
 .tag{background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:8px;font-family:var(--display);font-size:clamp(11px,2.6vw,16px);padding:0 6px;white-space:nowrap;margin-top:-6%;font-variant-numeric:tabular-nums}
 .tag .q{color:var(--lantern)}
-.paid{margin-left:auto;align-self:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.paid{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:2px}
 .paid small{font-family:var(--display);font-size:clamp(11px,2.6vw,15px);color:#fff;-webkit-text-stroke:3px var(--line);paint-order:stroke fill}
 .paid svg{width:clamp(70px,16vw,120px);height:auto}
 .float{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-family:var(--display);font-size:clamp(28px,7vw,44px);color:var(--glow);-webkit-text-stroke:2px var(--line);paint-order:stroke fill;animation:up 1s ease-out forwards;pointer-events:none}

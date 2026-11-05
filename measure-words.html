@@ -88,11 +88,11 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 @keyframes out{to{transform:translateX(130%)}}
 @keyframes hop{50%{transform:translateY(-8%)}}
 @keyframes shake{25%{transform:translateX(-4%)}75%{transform:translateX(4%)}}
-.bubble{position:absolute;right:86%;top:4%;width:max-content;max-width:min(50vw,400px);background:var(--paper);color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:8px 12px;font-family:var(--display);font-size:clamp(13px,3.3vw,21px);line-height:1.4;box-shadow:0 4px 0 var(--line)}
+.bubble{position:absolute;right:100%;margin-right:6px;top:4%;width:max-content;max-width:min(50vw,400px);background:var(--paper);color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:8px 12px;font-family:var(--display);font-size:clamp(13px,3.3vw,21px);line-height:1.4;box-shadow:0 4px 0 var(--line)}
 .bubble::after{content:"";position:absolute;right:-17px;top:22px;border:8px solid transparent;border-left:14px solid var(--line)}
 .bubble::before{content:"";position:absolute;right:-11px;top:24px;border:6px solid transparent;border-left:10px solid var(--paper);z-index:1}
 .bubble .hl{color:var(--lantern)}
-.counter{position:absolute;left:2%;right:2%;bottom:3%;height:30%;display:flex;align-items:flex-end;gap:2%}
+.counter{position:absolute;left:2%;right:2%;bottom:3%;height:30%;display:flex;align-items:flex-end;justify-content:center;gap:2%}
 .counter img{height:80%;width:auto;max-width:none;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
 .float{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-family:var(--display);font-size:clamp(26px,7vw,42px);color:var(--glow);-webkit-text-stroke:2px var(--line);paint-order:stroke fill;animation:up 1s ease-out forwards;pointer-events:none;white-space:nowrap;z-index:5}
 @keyframes up{from{opacity:1;transform:translate(-50%,0) scale(.7)}to{opacity:0;transform:translate(-50%,-50px) scale(1.1)}}
