@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
 <style>
-/* Layout: two columns like a classroom wall — left a notice board (name, intro, announcements), right the shelf of games. Stacks to one column on phones. */
+/* Layout: the classroom name runs across the top as a header band; the shelf of games below uses the full width, three cards a row on a computer. Stacks to one column on phones. */
 :root{
   --paper:#f4f3ee; --sheet:#fffdf8; --ink:#23302c; --ink-soft:#66736e; --rule:#dcdad0;
   --leaf:#3d6b57; --leaf-soft:#e6eee8; --apple:#b4513f; --apple-soft:#f6e6e1;
@@ -31,26 +31,17 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;
   padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));
   padding-block:calc(28px + env(safe-area-inset-top,0px)) calc(48px + env(safe-area-inset-bottom,0px));
-  display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
-@media (max-width:820px){.wrap{grid-template-columns:1fr;gap:22px}}
+  display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:820px){.wrap{gap:20px}}
 
-/* ---- left: notice board ---- */
-.board{display:flex;flex-direction:column;gap:18px;position:sticky;top:24px}
-@media (max-width:820px){.board{display:contents}.brand{order:1}.shelf{order:2}.notice{order:3}.tip{order:4}footer{order:5}}
-.brand{background:var(--sheet);border:1px solid var(--rule);border-radius:18px;padding:24px 22px;box-shadow:var(--shadow)}
+/* ---- top: classroom name ---- */
+.board{display:flex;flex-direction:column;gap:8px}
+@media (max-width:820px){.board{display:contents}.brand{order:1}.shelf{order:2}.tip{order:3}footer{order:4}}
+.brand{background:var(--sheet);border:1px solid var(--rule);border-radius:18px;padding:18px 24px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:10px 28px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:12px}
 .logo svg{width:46px;height:46px;flex:none}
 .logo h1{font-family:var(--f-display);font-size:30px;line-height:1.15;margin:0;letter-spacing:.06em}
-.motto{margin:14px 0 0;color:var(--ink-soft);font-size:15px}
-.notice{background:var(--sheet);border:1px solid var(--rule);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow)}
-.notice h2{font-family:var(--f-display);font-size:20px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
-.notice h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--apple)}
-.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
-.notes li{border-top:1px dashed var(--rule);padding-top:12px}
-.notes li:first-child{border-top:none;padding-top:0}
-.notes time{font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
-.notes b{display:block;font-size:16px;margin:2px 0 2px}
-.notes p{margin:0;font-size:14px;color:var(--ink-soft)}
+.motto{margin:0;color:var(--ink-soft);font-size:15px}
 .tip{font-size:14px;color:var(--ink-soft);padding:0 6px;margin:0}
 
 /* ---- right: shelf ---- */
@@ -59,7 +50,9 @@ a{color:inherit}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .tab{border:1px solid var(--rule);background:transparent;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;color:var(--ink-soft);cursor:pointer}
 .tab[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:var(--sheet)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
 
 .card{background:var(--sheet);border:1px solid var(--rule);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);min-width:0}
 .card .top{display:flex;align-items:center;gap:12px}
@@ -104,81 +97,9 @@ footer{grid-column:1/-1;text-align:center;font-size:13px;color:var(--ink-soft);p
         </svg>
         <h1>蘋果樹教室</h1>
       </div>
-      <p class="motto">一次練一點，慢慢長成一棵樹。<br>打開就能玩，不用登入。</p>
+      <p class="motto">一次練一點，慢慢長成一棵樹。<br>打開就能玩，不用登入。<br>電腦、平板、手機和電子白板都能玩。</p>
     </section>
 
-    <section class="notice" aria-labelledby="nt">
-      <h2 id="nt">公告欄</h2>
-      <ul class="notes">
-        <li>
-          <time datetime="2026-11-05">2026 / 11 / 05</time>
-          <b>新遊戲：便利商店系列四款</b>
-          <p>貨架整理員、保存期限小偵探、飲料容量比一比、集點換贈品開張！夜市系列也加入分組比賽，對話框和桌上的商品位置都調整好了。</p>
-        </li>
-        <li>
-          <time datetime="2026-11-04">2026 / 11 / 04</time>
-          <b>新遊戲：夜市系列四款</b>
-          <p>章魚燒打包站、夜市排隊計時、量詞小攤販、夜市好禮貌一起開張！橫放的大螢幕和電子白板也能整個畫面直接玩。</p>
-        </li>
-        <li>
-          <time datetime="2026-11-04">2026 / 11 / 04</time>
-          <b>新遊戲：夜市小老闆</b>
-          <p>當夜市攤販算總價、找零錢，分三級練習，適合小三。</p>
-        </li>
-        <li>
-          <time datetime="2026-11-04">2026 / 11 / 04</time>
-          <b>新遊戲：數字勇者大對決</b>
-          <p>答對加減乘除就能攻擊怪獸，共五級，從二位數加減到九九除法。</p>
-        </li>
-        <li>
-          <time datetime="2026-10-28">2026 / 10 / 28</time>
-          <b>新遊戲：富春江探境</b>
-          <p>乘舟走進〈與宋元思書〉的六景，邊探索邊完成12題閱讀測驗，含成績、錯題回顧與紀錄下載。</p>
-        </li>
-        <li>
-          <time datetime="2026-10-17">2026 / 10 / 17</time>
-          <b>新遊戲：吉吉大冒險</b>
-          <p>小二學生自己設計的打怪遊戲！19 隻怪獸、19 種屬性，可以一個人玩、兩人合作，也可以雙人對戰。</p>
-        </li>
-        <li>
-          <time datetime="2026-10-16">2026 / 10 / 16</time>
-          <b>新遊戲：狗狗九九乘法跑酷</b>
-          <p>小柴犬要吃答案對的骨頭！一次練一個乘法，也可以混合練習和總複習。</p>
-        </li>
-        <li>
-          <time datetime="2026-10-16">2026 / 10 / 16</time>
-          <b>新遊戲：樂樂平方數跑酷</b>
-          <p>跑向正確答案的金幣，把 1² 到 25² 背熟。答錯的題目會再出現，直到記住為止。</p>
-        </li>
-        <li>
-          <time datetime="2026-10-16">2026 / 10 / 16</time>
-          <b>新遊戲：牧場蛋籃分配</b>
-          <p>幫農場把雞蛋、蘋果平均裝進籃子，練習因數、最大公因數和最小公倍數。</p>
-        </li>
-        <li>
-          <time datetime="2026-10-16">2026 / 10 / 16</time>
-          <b>新遊戲：牧場座標探險</b>
-          <p>把小雞、乳牛拖到正確的座標，練習讀座標、描點和判斷象限。</p>
-        </li>
-        <li>
-          <time datetime="2026-10-16">2026 / 10 / 16</time>
-          <b>新遊戲：標點符號大冒險</b>
-          <p>騎士和法師一起打怪獸！可以兩人對戰，也可以一個人挑戰，適合在電子白板上玩。</p>
-        </li>
-        <li>
-          <time datetime="2026-10-16">2026 / 10 / 16</time>
-          <b>新遊戲：樂樂同類項跑酷</b>
-          <p>幫積木人樂樂吃對的金幣，練習分辨常數項、一次項、二次項。</p>
-        </li>
-        <li>
-          <time datetime="2026-10-16">2026 / 10 / 16</time>
-          <b>教室開張了</b>
-          <p>之後的新遊戲都會放在這裡，記得收藏這個網址。</p>
-        </li>
-      </ul>
-    </section>
-
-    <p class="tip">電腦、平板、手機和電子白板都能玩。</p>
   </aside>
 
   <main class="shelf">
@@ -609,7 +530,7 @@ footer{grid-column:1/-1;text-align:center;font-size:13px;color:var(--ink-soft);p
       <article class="card soon" data-s="math">
         <div class="thumb" aria-hidden="true">製作中</div>
         <div class="top"><div class="chip" aria-hidden="true">?</div><div><h3>下一個數學遊戲</h3><div class="meta">製作中</div></div></div>
-        <p>新的數學遊戲正在準備，完成後會在公告欄通知。</p>
+        <p>新的數學遊戲正在準備，完成後會放在這裡。</p>
       </article>
 
       <article class="card soon" data-s="life">
