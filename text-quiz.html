@@ -63,13 +63,18 @@ function call(body){
  .catch(function(e){if(e instanceof SyntaxError)throw new Error('成績表沒有回應，請告訴老師。');throw e})
  .then(function(r){if(!r.ok)throw new Error(r.error);return r.data}).finally(function(){clearTimeout(t)});
 }
-// 爆米花碗：每答一題，就有一顆玉米爆開
+// 進度圖：第七課是爆米花碗，其他課是田裡的小苗；每答一題就多一個
+var CORN={on:'<circle cx="-9" cy="2" r="11"/><circle cx="9" cy="3" r="11"/><circle cx="0" cy="-9" r="12"/><circle cx="0" cy="4" r="6" fill="#f3b72f" stroke="none"/>',
+ base:'<path d="M30 82H290L262 134Q258 144 246 144H74Q62 144 58 134Z" fill="#1d5a4e"/><path d="M52 102H268" stroke="#f3b72f" stroke-width="5"/>'};
+var SPROUT='<path d="M0 14V-8" fill="none" stroke="#1d5a4e" stroke-width="4" stroke-linecap="round"/><path d="M0 -4C-4 -18 -16 -20 -20 -18C-19 -8 -11 -2 0 -4Z" fill="#3f9b74"/><path d="M0 -8C3 -22 15 -25 20 -23C19 -12 11 -5 0 -8Z" fill="#57b586"/>';
 function bowl(states,label){
- var n=states.length,s='';
- for(var i=0;i<n;i++){var per=Math.ceil(n/2),row=i<per?0:1,c=row?i-per:i,m=row?n-per:per,x=160+(c-(m-1)/2)*(row?42:46),y=row?38:68;
-  s+=states[i]?'<g class="pop" transform="translate('+x+' '+y+')" fill="#fffaf0" stroke="#c98a12" stroke-width="2"><circle cx="-9" cy="2" r="11"/><circle cx="9" cy="3" r="11"/><circle cx="0" cy="-9" r="12"/><circle cx="0" cy="4" r="6" fill="#f3b72f" stroke="none"/></g>'
-  :'<ellipse cx="'+x+'" cy="'+(y+6)+'" rx="7" ry="9" fill="#f3b72f" opacity=".75"/>'}
- var d=el('div');d.innerHTML='<svg class="bowl" viewBox="0 0 320 150" role="img"><g>'+s+'</g><path d="M30 82H290L262 134Q258 144 246 144H74Q62 144 58 134Z" fill="#1d5a4e"/><path d="M52 102H268" stroke="#f3b72f" stroke-width="5"/></svg>';
+ var corn=quiz.id==='L07',n=states.length,s='';
+ for(var i=0;i<n;i++){var per=Math.ceil(n/2),row=i<per?0:1,c=row?i-per:i,m=row?n-per:per,x=160+(c-(m-1)/2)*(corn?(row?42:46):52),y=corn?(row?38:68):(row?44:104);
+  if(corn)s+=states[i]?'<g class="pop" transform="translate('+x+' '+y+')" fill="#fffaf0" stroke="#c98a12" stroke-width="2">'+CORN.on+'</g>'
+  :'<ellipse cx="'+x+'" cy="'+(y+6)+'" rx="7" ry="9" fill="#f3b72f" opacity=".75"/>';
+  else s+=(states[i]?'<g class="pop" transform="translate('+x+' '+y+')">'+SPROUT+'</g>':'')+'<ellipse cx="'+x+'" cy="'+(y+16)+'" rx="15" ry="6" fill="#8a5a34"/>'}
+ var field='<path d="M8 62Q160 50 312 62V74Q160 62 8 74Z" fill="#c9a67d"/><path d="M8 122Q160 110 312 122V136Q160 124 8 136Z" fill="#c9a67d"/>';
+ var d=el('div');d.innerHTML='<svg class="bowl" viewBox="0 0 320 150" role="img">'+(corn?'':field)+'<g>'+s+'</g>'+(corn?CORN.base:'')+'</svg>';
  d.firstChild.setAttribute('aria-label',label);return d}
 function fail(e,again){show(el('div',{class:'card'},el('h2',{text:'目前不能作答'}),el('p',{class:'err',text:e.message}),el('button',{class:'main wide',text:'再試一次',on:again})))}
 function load(){show(el('p',{class:'center',text:'題目準備中……'}));call().then(function(z){quiz=z;document.title=z.title+'｜課文重點測驗';home()},function(e){fail(e,load)})}
@@ -79,7 +84,7 @@ function home(){
  var f=el('form',{class:'card'},el('label',{text:'姓名'},c),er,el('button',{class:'main wide',type:'submit',text:'開始作答'}));
  f.onsubmit=function(e){e.preventDefault();var a=c.value.replace(/\s+/g,' ').trim();
   if(!/^\p{L}[\p{L}\p{M}0-9 .·‧・\-]{0,19}$/u.test(a)){er.textContent=a?'姓名只能寫文字，請再檢查。':'請填姓名。';er.hidden=false;return}who=a;begin()};
- show(el('p',{class:'soft',text:'課文重點測驗'}),el('h1',{text:quiz.title}),el('p',{text:'共 '+quiz.questions.length+' 題。可以重做，每次都會記錄。'}),bowl(quiz.questions.map(function(q,i){return i%2}),'一碗爆米花'),f)}
+ show(el('p',{class:'soft',text:'課文重點測驗'}),el('h1',{text:quiz.title}),el('p',{text:'共 '+quiz.questions.length+' 題。可以重做，每次都會記錄。'}),bowl(quiz.questions.map(function(q,i){return i%2}),'測驗插圖'),f)}
 function begin(){ans={};at=0;start=Date.now();sid=Date.now().toString(36)+Math.random().toString(36).slice(2,12)+'x0';
  order=quiz.questions.map(function(q){var a=q.options.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a});ask()}
 function done(){return quiz.questions.filter(function(q){return ans[q.no]}).length}
