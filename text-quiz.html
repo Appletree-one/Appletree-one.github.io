@@ -107,12 +107,15 @@ function check(msg){hush();
   msg?el('p',{class:'err',role:'alert',text:msg+'你的答案還在，請再交一次。'}):null,el('p',{text:'姓名：'+who})),el('div',{class:'nav'},back,go))}
 function result(r){
  function txt(q,k){var x=q.options.filter(function(o){return o.k===k})[0];return x?x.t:'沒有作答'}
- var list=el('div');r.details.slice().sort(function(a,b){return a.ok-b.ok||a.no-b.no}).forEach(function(d){var q=quiz.questions[d.no-1];
+ function where(f){return /^講義/.test(f)?f:'課文'+f}
+ var wrong=r.right<r.total,list=el('div');r.details.slice().sort(function(a,b){return a.ok-b.ok||a.no-b.no}).forEach(function(d){var q=quiz.questions[d.no-1];
   list.appendChild(el('section',{class:'res'+(d.ok?'':' no')},el('span',{class:'tag',text:d.ok?'答對了':'再看一次'}),el('p',{text:d.no+'. '+q.q}),
-   d.ok?null:el('p',{text:'你選：'+txt(q,d.your)}),el('p',{},el('strong',{text:'答案：'+txt(q,d.answer)})),el('p',{class:'soft',text:d.explain+(d.ref?'（課文：'+d.ref+'）':'')})))});
+   d.ok?null:el('p',{text:'你選：'+txt(q,d.your)}),
+   d.ok?el('p',{class:'soft',text:d.explain+(d.ref?'（'+where(d.ref)+'）':'')})
+   :el('p',{class:'soft',text:'這題考「'+q.type+'」'+(d.ref?'，回去看'+where(d.ref)+'。':'。')})))});
  show(bowl(r.details.map(function(d){return d.ok}),'答對 '+r.right+' 題'),el('p',{class:'score',text:r.score+' 分'}),
   el('p',{class:'center',text:'答對 '+r.right+' 題，共 '+r.total+' 題。'}),el('p',{class:'center soft',text:window.DEMO?'預覽版，沒有記錄成績。':'成績已送給老師。這是第 '+r.times+' 次作答。'}),
-  el('div',{class:'nav'},el('button',{text:'換人作答',on:function(){who='';home()}}),el('button',{class:'main',text:'再做一次',on:begin})),list)}
+  wrong?el('p',{class:'err',text:'錯的題目不會告訴你答案。想一想、翻課本或講義，再做一次。'}):null,el('div',{class:'nav'},el('button',{text:'換人作答',on:function(){who='';home()}}),el('button',{class:'main',text:'再做一次',on:begin})),list)}
 load();
 })();
 </script>
