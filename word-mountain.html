@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字音字形登山隊｜蘋果樹教室</title>
+<meta name="claude:search" content="九上國文 12 課的字音、字形、注釋複習遊戲。一課一個營地，答題插旗登上山頂，另有注釋配對、山頂挑戰、錯題再練，分初階與進階，有學習單。"><meta name="description" content="九上國文 12 課的字音、字形、注釋複習：登山闖關、注釋配對、山頂挑戰。">
+<style>
+:root{--ink:#26253a;--soft:#5f5d78;--bg:#e6e8f3;--card:#fffefa;--main:#3a3c78;--line:#b3b5d1;--focus:#d8572a;--star:#e2961a;--bad:#b3341f;--ok:#22744f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);background:var(--bg);font:19px/1.6 "jf-openhuninn-2.1","jf open 粉圓 2.1","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:4px solid var(--focus);outline-offset:2px}
+.btn{min-height:50px;padding:8px 22px;border-radius:12px;border:2.5px solid var(--main);background:var(--main);color:#fff;font-weight:800}
+.btn.line{background:var(--card);color:var(--main)}.btn:disabled{opacity:.5;cursor:default}.btn.big{font-size:23px;min-height:60px;padding:10px 34px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 16px;background:var(--main);color:#fff}
+.bar h2{font-size:22px;margin:0;margin-right:auto;line-height:1.3}.bar button{min-height:42px;padding:4px 14px;border-radius:10px;border:2px solid #ffffff99;background:transparent;color:#fff;font-weight:700}
+.stars i{font-style:normal;color:#c9c4b4}.stars i.on{color:var(--star)}
+.lab{display:block;font-weight:800;margin:10px 0}.lab input{display:block;width:100%;margin-top:4px;padding:10px 14px;border:2.5px solid var(--line);border-radius:12px;background:#fff;color:#222}
+.seg{display:flex;gap:10px}.seg button{flex:1;min-height:54px;border:2.5px solid var(--line);border-radius:12px;background:#fff;color:#222;font-weight:800}.seg button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+.err{color:var(--bad);font-weight:800;margin:4px 0}.note{color:var(--soft);font-size:17px;margin:8px 0;min-height:1.6em}
+dialog{border:0;border-radius:18px;padding:24px;max-width:min(560px,94vw);width:100%;max-height:92vh;overflow:auto;color:var(--ink);background:var(--card)}dialog.wide{max-width:min(900px,96vw)}dialog::backdrop{background:#0009}dialog h2{margin:0 0 12px;font-size:26px;text-align:center}
+.ck{display:flex;gap:14px;align-items:center;font-weight:700;padding:8px 0}.ck input{width:26px;height:26px;accent-color:var(--main)}
+.sheetbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.sheetbar label{font-weight:800;font-size:17px;margin-right:auto}.sheetbar input{display:block;width:200px;padding:8px 12px;border:2.5px solid var(--line);border-radius:10px;background:#fff;color:#222}
+.sheet{background:#fff;color:#111;font-size:15px;line-height:1.6}#sheetPaper{padding:18px;border:1.5px solid var(--line);border-radius:8px;overflow-x:auto}
+.sheet h1{font-size:25px;text-align:center;margin:0 0 8px}.sheet h2{font-size:17px;margin:14px 0 6px;text-align:left;border-bottom:2.5px solid #333}
+.ps-info{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:700}.ps-info u{text-decoration:none;border-bottom:1px solid #000;padding:0 6px}.ps-sum{font-weight:800;margin:8px 0}
+.ps-t{width:100%;border-collapse:collapse;font-size:14px}.ps-t th,.ps-t td{border:1px solid #777;padding:4px 6px;text-align:center}.ps-t td.l{text-align:left}.ps-line{margin:2px 0;line-height:2.1}
+.ps-sign{display:flex;justify-content:space-between;margin-top:20px}.ps-fig{display:flex;gap:14px;align-items:center}.ps-fig svg{width:230px;flex:none}
+#printSheet{display:none}
+@media print{@page{size:A4;margin:12mm}body{background:#fff}body>*{display:none!important}body>#printSheet{display:block!important}.pg{break-after:page}.pg:last-child{break-after:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#title{min-height:100vh;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:20px;max-width:1160px;margin:auto;padding:20px}#title svg{width:100%;display:block;border-radius:18px}
+#title h1{font-size:clamp(38px,5.4vw,58px);line-height:1.15;margin:0 0 6px;color:var(--main)}.panel{background:var(--card);border-radius:20px;padding:22px 24px}.lead{margin:0 0 12px}
+#mw{max-width:1080px;margin:auto;padding:12px 14px 36px}.mt{position:relative;border-radius:18px;overflow:hidden}.mt>svg{display:block;width:100%}
+.camp{position:absolute;transform:translate(-50%,-50%);width:11.6%;min-width:96px;padding:5px 4px;border:3px solid var(--main);border-radius:12px;background:var(--card);line-height:1.25;font-weight:800;font-size:17px;color:var(--ink)}.camp small{display:block;font-size:14px;color:var(--soft);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.camp .stars{font-size:16px}.camp.done{background:#fbeecb}.camp.next{border-color:var(--focus);box-shadow:0 0 0 5px #d8572a55}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.modes button{min-height:84px;padding:10px 16px;text-align:left;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:22px;font-weight:800}.modes small{display:block;font-size:16px;font-weight:600;color:var(--soft)}.modes button:disabled{opacity:.55}
+#pw{max-width:860px;margin:auto;padding:14px 14px 36px}.qc{background:var(--card);border-radius:18px;padding:18px 22px}.top{display:flex;gap:12px;align-items:start}.top p{flex:1;margin:0;font-weight:800;font-size:22px;line-height:1.5}
+.kind{display:inline-block;background:var(--main);color:#fff;border-radius:8px;padding:1px 12px;font-size:17px;margin-right:8px}
+.say{flex:none;width:50px;height:50px;border-radius:50%;border:2.5px solid var(--main);background:#fff;font-size:21px;padding:0}
+.word{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:18px 0 6px;font-family:"BiauKai","DFKai-SB","標楷體","Kaiti TC","Noto Serif TC",serif;font-size:clamp(34px,8vw,62px);line-height:1.25}.word b{font-weight:400;color:var(--focus);border-bottom:5px solid var(--focus);padding:0 4px}.word b.zh{font-size:.72em;align-self:end;background:#fff0dd;border:3px dashed var(--focus);border-radius:10px;padding:2px 12px;font-family:"PingFang TC","Noto Sans TC",sans-serif}
+.opts{display:grid;gap:10px;margin-top:16px}.opts.two{grid-template-columns:1fr 1fr}.opt{min-height:62px;padding:8px 18px;border:2.5px solid var(--line);border-radius:12px;background:#fff;color:#222;font-weight:800;font-size:22px;text-align:left}.opts.two .opt{text-align:center;font-size:32px}.opts.zi .opt{font-family:"BiauKai","DFKai-SB","標楷體","Kaiti TC","Noto Serif TC",serif;font-size:44px;font-weight:400}
+.opt.right{border-color:var(--ok);background:#def1e6}.opt.wrong{border-color:var(--bad);background:#fae3dd;opacity:.75}.fb{font-weight:800;margin:14px 0 0;min-height:1.6em}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.pair{display:grid;grid-template-columns:1fr 1.5fr;gap:10px 14px;margin-top:14px}.pair button{min-height:62px;padding:6px 14px;border:2.5px solid var(--line);border-radius:12px;background:#fff;color:#222;font-weight:800;line-height:1.35}.pair .col{display:grid;gap:10px;align-content:start}.pair .on{border-color:var(--focus);background:#fff0dd}.pair .ok{border-color:var(--ok);background:#def1e6}.pair .no{border-color:var(--bad);background:#fae3dd}
+.dots{display:flex;gap:7px;flex-wrap:wrap}.dots i{width:15px;height:15px;border-radius:50%;border:2px solid #fff}.dots i.ok{background:#fff}.dots i.cur{background:var(--star)}
+.fin{text-align:center}.fin h2{font-size:34px;margin:4px 0}.fin .stars{font-size:46px}
+@media(max-width:820px){#title{grid-template-columns:1fr;padding:12px 14px 28px}.modes{grid-template-columns:1fr}.modes button{min-height:64px}.mt{overflow:visible}.mt>svg{display:none}.camps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.camp{position:static;transform:none;width:auto;min-width:0;min-height:86px}.qc{padding:14px}.pair{grid-template-columns:1fr 1.35fr;gap:8px}.pair button{padding:6px 8px;font-size:17px}}
+</style></head><body>
+<section class="screen" id="title"><div id="art"></div><div class="panel"><h1>字音字形登山隊</h1><p class="lead">九上國文 12 課。一課一個營地，插滿 12 支旗子，登上山頂！</p>
+ <form id="startForm"><label class="lab">姓名／座號<input id="nameInput" maxlength="20" placeholder="例：12 王小明" autocomplete="off"></label><p class="err" id="nameErr" role="alert" hidden>請先填姓名。</p><label class="lab">班級／組別<input id="clsInput" maxlength="20" placeholder="例：三(B)國文" autocomplete="off"></label>
+ <div class="lab">程度</div><div class="seg" id="lvPick"><button type="button" data-l="b">初階（三選一）</button><button type="button" data-l="a">進階（四選一）</button></div>
+ <div class="row"><button class="btn big">出發登山</button><button class="btn line" type="button" data-opt>設定</button></div></form></div></section>
+<section class="screen" id="map" hidden><div class="bar"><h2 id="mTtl"></h2><button type="button" data-sheet>學習單</button><button type="button" data-opt>設定</button><button type="button" id="mHome">首頁</button></div>
+ <div id="mw"><div class="mt"><div id="mtn" style="display:contents"></div><div class="camps" id="camps"></div></div>
+ <div class="modes"><button type="button" id="goPair">注釋配對<small>把詞語和意思連起來，一次 6 組</small></button><button type="button" id="goTop">山頂挑戰<small>12 課混合，隨機 10 題</small></button><button type="button" id="goMiss">錯題再練<small id="missN"></small></button></div></div></section>
+<section class="screen" id="play" hidden><div class="bar"><h2 id="pTtl"></h2><div class="dots" id="dots"></div><button type="button" id="pBack">回山腳地圖</button></div><div id="pw"><div class="qc" id="qc"></div></div></section>
+<dialog id="optDlg"><h2>設定</h2>
+  <label class="ck"><input type="checkbox" id="ckSound">音效</label>
+  <label class="ck"><input type="checkbox" id="ckAuto">自動唸題目</label>
+  <label class="ck"><input type="checkbox" id="ckOpen">老師：所有關卡直接打開</label>
+  <div class="row"><button class="btn line" type="button" id="teachBtn">老師專區</button><button class="btn line" type="button" id="resetBtn">清除紀錄，重新開始</button></div>
+  <div class="row"><button class="btn" type="button" data-close="optDlg">完成</button></div></dialog>
+<dialog id="sheetDlg" class="wide"><div class="sheetbar"><label>班級／組別<input id="sendCls" maxlength="20" autocomplete="off" placeholder="例：三(A)數學"></label>
+  <button class="btn" type="button" id="sheetSend">繳交給老師</button><button class="btn line" type="button" id="sheetPrint">列印</button><button class="btn line" type="button" data-close="sheetDlg">關閉</button></div>
+  <p class="note" id="sheetNote" role="status"></p><div class="sheet" id="sheetPaper"></div></dialog>
+<dialog id="teachDlg"><h2>老師專區：全班學習單</h2><p>從表單的回覆試算表下載 CSV（檔案 → 下載 → CSV），再選那個檔案。</p>
+  <p><input type="file" id="tFile" accept=".csv,text/csv" aria-label="選擇 CSV 檔"></p><p class="note" id="tInfo" role="status">還沒有匯入資料。</p>
+  <div class="row"><button class="btn" type="button" id="tPrint" disabled>列印全部</button><button class="btn line" type="button" data-close="teachDlg">關閉</button></div></dialog>
+<div id="printSheet"></div>
+
+<script>
+'use strict';
+const GAME='字音字形登山隊',SKEY='wordMtn1';
+const readable=t=>String(t).replace(/[「」〈〉]/g,' ');
+const CAMP=[{"id":"L01","no":"一","n":"土","q":[{"t":"字音","q":"「赤膊」的「膊」，注音是哪一個？","o":["ㄅㄛˊ","ㄈㄨˋ","ㄅㄨˋ","ㄆㄛˋ"],"e":"「膊」讀作ㄅㄛˊ。「赤膊」是光著上身。","p":"赤膊","c":"膊"},{"t":"字形","q":"「滴不盡的汗ㄗˋ」的「ㄗˋ」，國字是哪一個？","o":["漬","債","蹟","積"],"e":"「汗漬」是汗水乾了以後留下的痕跡，所以是水部的「漬」。","p":"滴不盡的汗ㄗˋ","c":"ㄗˋ"},{"t":"注釋","q":"「握鋤荷犁」的「荷」是什麼意思？","o":["用肩膀扛著","一種水生的花","放在地上","丟掉不用"],"e":"這裡的「荷」讀ㄏㄜˋ，是用肩膀扛著。「握鋤荷犁」是指農夫的工作。","w":"握鋤荷犁的「荷」","m":"用肩膀扛著"},{"t":"注釋","q":"詩人說農人「揮汗吟哦自己的吟哦」。這是把耕田比作什麼？","o":["寫詩","唱歌比賽","打仗","出門旅行"],"e":"「吟哦」是吟詠，也指詩作。農人在田裡辛苦耕作，就像詩人在稿紙上寫詩。","w":"吟哦","m":"吟詠，也指寫詩","r":1}]},{"id":"L02","no":"二","n":"詞選","q":[{"t":"字音","q":"〈虞美人〉「不堪回首」的「堪」，注音是哪一個？","o":["ㄎㄢ","ㄕㄣˋ","ㄓㄣ","ㄎㄢˇ"],"e":"「堪」讀作ㄎㄢ。「不堪回首」是不忍心去回想。","p":"不堪回首","c":"堪"},{"t":"字形","q":"〈虞美人〉「雕闌玉ㄑㄧˋ」的「ㄑㄧˋ」，國字是哪一個？","o":["砌","沏","器","氣"],"e":"「砌」是臺階。「玉砌」是用玉石做的臺階，所以是石部。","p":"雕闌玉ㄑㄧˋ","c":"ㄑㄧˋ"},{"t":"注釋","q":"〈虞美人〉裡的「故國」，指的是哪裡？","o":["李煜以前的國家南唐","李煜死後去的地方","敵人的國家宋朝","很遠的外國"],"e":"「故國」是舊日的國家，這裡指南唐。李煜寫這首詞時，南唐已經滅亡了。","w":"故國","m":"李煜以前的國家南唐","r":1},{"t":"注釋","q":"〈南鄉子〉「年少萬兜鍪」的「萬兜鍪」是什麼意思？","o":["很多的軍隊","很多的糧食","很多的房子","很多的書本"],"e":"「兜鍪」是頭盔，這裡代表戰士。整句是說孫權很年輕，就帶領很多軍隊。","w":"萬兜鍪","m":"很多的軍隊"}]},{"id":"L03","no":"三","n":"與921說再見","q":[{"t":"字音","q":"「罹難者」的「罹」，注音是哪一個？","o":["ㄌㄧˊ","ㄌㄨㄛˊ","ㄨㄟˊ","ㄌㄟˊ"],"e":"「罹」讀作ㄌㄧˊ。「罹難」是遇到災難而死亡。","p":"罹難者","c":"罹"},{"t":"字形","q":"「房屋倒ㄊㄚ」的「ㄊㄚ」，國字是哪一個？","o":["塌","蹋","榻","踏"],"e":"「倒塌」是房子倒下來，所以是土部的「塌」。","p":"房屋倒ㄊㄚ","c":"ㄊㄚ"},{"t":"注釋","q":"「鉅細靡遺」是什麼意思？","o":["大小細節都沒有漏掉","東西又大又重","什麼都忘記了","把東西送給別人"],"e":"「鉅細」是大和小，「靡遺」是沒有遺漏。整句是說非常詳細。","w":"鉅細靡遺","m":"大小細節都沒有漏掉","r":1},{"t":"注釋","q":"文中用「回馬槍」來說傷痛。「回馬槍」比喻什麼？","o":["突然來的反擊，來不及防備","騎馬時用的武器","慢慢走回家","送給別人的禮物"],"e":"如果把傷痛藏起來，它可能會在你最脆弱時，突然再回來讓你難過。","w":"回馬槍","m":"突然來的反擊，來不及防備","r":1}]},{"id":"L04","no":"四","n":"黃州突圍","q":[{"t":"字音","q":"「扁舟草履」的「扁」，注音是哪一個？","o":["ㄆㄧㄢ","ㄅㄧㄢˇ","ㄅㄧㄢˋ","ㄆㄧㄢˊ"],"e":"這裡的「扁」讀作ㄆㄧㄢ。「扁舟」是小船。","p":"扁舟草履","c":"扁"},{"t":"字形","q":"「連篇累ㄉㄨˊ」的「ㄉㄨˊ」，國字是哪一個？","o":["牘","讀","犢","獨"],"e":"「連篇累牘」形容文章很多、很長。「牘」是古人寫字用的木片，所以是「片」部。","p":"連篇累ㄉㄨˊ","c":"ㄉㄨˊ"},{"t":"注釋","q":"蘇東坡到黃州後「深自閉塞」。這是什麼意思？","o":["把自己封閉起來，不和外界來往","每天認真打掃房子","把門窗都關好才睡覺","到處去找朋友聊天"],"e":"蘇東坡因為被貶官，心裡難過又害怕，所以把自己封閉起來。","w":"深自閉塞","m":"把自己封閉起來，不和外界來往","r":1},{"t":"注釋","q":"「精神上的孤獨無告」的「無告」是什麼意思？","o":["沒有地方可以訴說","沒有人來告狀","沒有看到公告","沒有錢可以用"],"e":"「無告」是心裡的話沒有地方可以說，非常孤單。","w":"無告","m":"沒有地方可以訴說","r":1}]},{"id":"L05","no":"五","n":"與宋元思書","q":[{"t":"字音","q":"「急湍甚箭」的「湍」，注音是哪一個？","o":["ㄊㄨㄢ","ㄔㄨㄢˇ","ㄖㄨㄟˋ","ㄉㄨㄢ"],"e":"「湍」讀作ㄊㄨㄢ，是流得很急的水。","p":"急湍甚箭","c":"湍"},{"t":"字形","q":"「泉水激石，ㄌㄧㄥˊㄌㄧㄥˊ作響」的「ㄌㄧㄥˊ」，國字是哪一個？","o":["泠","伶","鈴","零"],"e":"「泠泠」是清脆的流水聲，所以是水部的「泠」。","p":"泉水激石，ㄌㄧㄥˊㄌㄧㄥˊ作響","c":"ㄌㄧㄥˊ"},{"t":"注釋","q":"「水皆縹碧」的「縹碧」是什麼顏色？","o":["青綠色","紅色","黑色","黃色"],"e":"「縹碧」形容江水青綠、清澈。","w":"縹碧","m":"青綠色","r":1},{"t":"注釋","q":"「奇山異水，天下獨絕」的「獨絕」是什麼意思？","o":["獨一無二","一個人走路","沒有路可以走","非常危險"],"e":"「獨絕」是獨一無二。作者說這裡的山水，天下找不到第二個。","w":"獨絕","m":"獨一無二","r":1}]},{"id":"L06","no":"六","n":"一家手語餐廳的誕生","q":[{"t":"字音","q":"「備受矚目」的「矚」，注音是哪一個？","o":["ㄓㄨˇ","ㄕㄨˇ","ㄔㄨˋ","ㄓㄨˊ"],"e":"「矚」讀作ㄓㄨˇ，是注視的意思。「備受矚目」是受到大家的注意。","p":"備受矚目","c":"矚"},{"t":"字形","q":"「別出心ㄘㄞˊ」的「ㄘㄞˊ」，國字是哪一個？","o":["裁","栽","材","財"],"e":"「別出心裁」是想出和別人不一樣的新方法，「裁」是衣部。","p":"別出心ㄘㄞˊ","c":"ㄘㄞˊ"},{"t":"注釋","q":"「對手語一竅不通」的「一竅不通」是什麼意思？","o":["完全不懂","只會一點點","鼻子塞住了","學得非常快"],"e":"「一竅不通」比喻對一件事完全不懂。","w":"一竅不通","m":"完全不懂","r":1},{"t":"注釋","q":"「門庭若市」是什麼意思？","o":["客人很多，非常熱鬧","門口有很多車禍","房子蓋在市場裡","店裡一個人也沒有"],"e":"「若市」是像市場一樣。「門庭若市」形容來的人很多，非常熱鬧。","w":"門庭若市","m":"客人很多，非常熱鬧","r":1}]},{"id":"L07","no":"七","n":"我們的饕餮時代","q":[{"t":"字音","q":"「漫漶模糊」的「漶」，注音是哪一個？","o":["ㄏㄨㄢˋ","ㄍㄨㄢˋ","ㄔㄨㄢˋ","ㄏㄨㄟˋ"],"e":"「漶」讀作ㄏㄨㄢˋ。「漫漶」是模糊、看不清楚的意思。","p":"漫漶模糊","c":"漶"},{"t":"字形","q":"「ㄐㄩˇ蒻果凍」的「ㄐㄩˇ」，國字是哪一個？","o":["蒟","矩","莒","舉"],"e":"「蒟蒻」兩個字都是草字頭，因為蒟蒻是用植物做成的食物。","p":"ㄐㄩˇ蒻果凍","c":"ㄐㄩˇ"},{"t":"注釋","q":"超市裡零食最多，米麵主食只能「瞠乎其後」。「瞠乎其後」是什麼意思？","o":["落後很多，追不上","跟在後面偷看","躲在後面不出來","排隊等了很久"],"e":"「瞠」是瞪大眼睛。瞪大眼睛在後面看，表示落後很多，追趕不上。","w":"瞠乎其後","m":"落後很多，追不上","r":1},{"t":"注釋","q":"「沆瀣一氣」是什麼意思？","o":["臭味相投，互相勾結","大家一起很生氣","空氣又溼又冷","朋友互相幫忙"],"e":"「沆瀣一氣」多用在不好的事。課文用它說垃圾食物和正常食物混在一起，很難分清楚。","w":"沆瀣一氣","m":"臭味相投，互相勾結","r":1}]},{"id":"L08","no":"八","n":"生於憂患死於安樂","q":[{"t":"字音","q":"「法家拂士」的「拂」，注音是哪一個？","o":["ㄅㄧˋ","ㄈㄨˊ","ㄈㄛˊ","ㄅㄧˇ"],"e":"這裡的「拂」通「弼」，是輔佐的意思，讀作ㄅㄧˋ。「拂亂」的「拂」才讀ㄈㄨˊ。","p":"法家拂士","c":"拂"},{"t":"字形","q":"「傅說舉於版ㄓㄨˊ之間」的「ㄓㄨˊ」，國字是哪一個？","o":["築","竹","逐","燭"],"e":"「版築」是用夾板和泥土築牆，所以寫「築」。傅說原本是築牆的工人。","p":"傅說舉於版ㄓㄨˊ之間","c":"ㄓㄨˊ"},{"t":"注釋","q":"「曾益其所不能」的「曾」是什麼意思？","o":["增加","曾經","竟然","從來"],"e":"這裡的「曾」通「增」，讀作ㄗㄥ。整句是增加他所欠缺的能力。","w":"曾益的「曾」","m":"增加"},{"t":"注釋","q":"「入則無法家拂士」的「法家拂士」是指誰？","o":["守法度和輔佐國君的好臣子","會變魔術的人","在外國做生意的人","犯了法被關的人"],"e":"「法家」是守法度的大臣，「拂士」是輔佐國君的賢士。","w":"法家拂士","m":"守法度和輔佐國君的好臣子","r":1}]},{"id":"L09","no":"九","n":"射鵰英雄傳","q":[{"t":"字音","q":"「黃蓉蹙眉不答」的「蹙」，注音是哪一個？","o":["ㄘㄨˋ","ㄑㄧ","ㄐㄧㄡˋ","ㄕㄨˊ"],"e":"「蹙」讀作ㄘㄨˋ。「蹙眉」就是皺眉頭。","p":"黃蓉蹙眉不答","c":"蹙"},{"t":"字形","q":"「掉幾句孔夫子的話來ㄊㄤˊ塞」的「ㄊㄤˊ」，國字是哪一個？","o":["搪","糖","塘","唐"],"e":"「搪塞」是敷衍、應付的意思，「搪」是手部。","p":"掉幾句孔夫子的話來ㄊㄤˊ塞","c":"ㄊㄤˊ"},{"t":"注釋","q":"「履險如夷」是什麼意思？","o":["走危險的路像走平地一樣","走路時常常跌倒","害怕走危險的路","迷路了找不到方向"],"e":"「夷」是平坦、平地。這裡是說郭靖背著黃蓉過石梁，還走得很穩，本領高強。","w":"履險如夷","m":"走危險的路像走平地一樣","r":1},{"t":"注釋","q":"黃蓉怕書生「多方留難」。「留難」是什麼意思？","o":["故意刁難別人","請客人留下來","把東西收起來","捨不得離開"],"e":"「難」在這裡讀ㄋㄢˋ。「留難」是故意刁難，不讓人順利通過。","w":"留難","m":"故意刁難別人"}]},{"id":"S1","no":"選一","n":"大明湖","q":[{"t":"字音","q":"「滿街踅了一趟」的「踅」，注音是哪一個？","o":["ㄒㄩㄝˊ","ㄓㄜˊ","ㄕˋ","ㄑㄩㄥˊ"],"e":"「踅」讀作ㄒㄩㄝˊ，是來回走動的意思。","p":"滿街踅了一趟","c":"踅"},{"t":"字形","q":"「湖水ㄔㄥˊ淨」的「ㄔㄥˊ」，國字是哪一個？","o":["澄","橙","懲","呈"],"e":"「澄淨」是水很清澈，所以是水部的「澄」。","p":"湖水ㄔㄥˊ淨","c":"ㄔㄥˊ"},{"t":"注釋","q":"「虛應一應故事」是什麼意思？","o":["隨便應付一下","說故事給別人聽","編一個假的故事","認真寫一篇故事"],"e":"這是敷衍一下平常要做的事。老殘一心想去遊湖，所以工作只是隨便做一下。","w":"虛應一應故事","m":"隨便應付一下","r":1},{"t":"注釋","q":"「那明湖業已澄淨得同鏡子一般」的「業已」是什麼意思？","o":["已經","工作","努力","可能"],"e":"「業已」就是已經。整句是說湖水已經清澈得像鏡子一樣。","w":"業已","m":"已經","r":1}]},{"id":"S2","no":"選二","n":"有關氣候變遷的難題","q":[{"t":"字音","q":"「言者諄諄」的「諄」，注音是哪一個？","o":["ㄓㄨㄣ","ㄔㄨㄣˊ","ㄉㄨㄣ","ㄕㄨㄣˊ"],"e":"「諄」讀作ㄓㄨㄣ。「諄諄」是說話很有耐心、很誠懇的樣子。","p":"言者諄諄","c":"諄"},{"t":"字形","q":"「一再延ㄉㄤˋ」的「ㄉㄤˋ」，國字是哪一個？","o":["宕","蕩","檔","盪"],"e":"「延宕」是拖延、耽擱，沒有馬上去做。","p":"一再延ㄉㄤˋ","c":"ㄉㄤˋ"},{"t":"注釋","q":"文章說，發展新科技有三個「弔詭」。「弔詭」是什麼意思？","o":["很奇怪的現象","很好笑的故事","很貴的東西","很有名的人"],"e":"「弔詭」指怪異的現象。例如發明省電的東西，最後卻可能用掉更多的電。","w":"弔詭","m":"很奇怪的現象","r":1},{"t":"注釋","q":"「言者諄諄，聽者藐藐」是什麼意思？","o":["說的人很認真，聽的人不在意","說的人和聽的人都很生氣","說的人很小聲，聽的人聽不到","說的人說錯了，聽的人在笑"],"e":"一個人很有耐心地勸，另一個人卻不放在心上，所以說了也沒有用。","w":"言者諄諄，聽者藐藐","m":"說的人很認真，聽的人不在意","r":1}]},{"id":"S3","no":"選三","n":"范鳳龍","q":[{"t":"字音","q":"「醫術精湛」的「湛」，注音是哪一個？","o":["ㄓㄢˋ","ㄕㄣˋ","ㄔㄣˊ","ㄉㄢ"],"e":"「湛」讀作ㄓㄢˋ。「醫術精湛」是說看病、開刀的技術非常好。","p":"醫術精湛","c":"湛"},{"t":"字形","q":"「回到工作ㄍㄤˇ位」的「ㄍㄤˇ」，國字是哪一個？","o":["崗","港","鋼","剛"],"e":"「崗位」是職責、本分，「崗」上面是「山」。","p":"回到工作ㄍㄤˇ位","c":"ㄍㄤˇ"},{"t":"注釋","q":"范醫師傷心得「不能自已」。「不能自已」是什麼意思？","o":["沒辦法控制激動的情緒","沒辦法自己走路","不認識自己是誰","不想和別人說話"],"e":"「已」是停止。「不能自已」是停不下來，沒辦法控制自己激動的情緒。","w":"不能自已","m":"沒辦法控制激動的情緒","r":1},{"t":"注釋","q":"「我不能想望假期」的「想望」是什麼意思？","o":["盼望","忘記","害怕","討厭"],"e":"「想望」是很想要、很盼望。范醫師覺得自己要工作，不能盼望放假。","w":"想望","m":"盼望","r":1}]}];
+/* ===== 共用：存檔、聲音、朗讀、學習單、繳交、老師專區 ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const LVN=l=>l==='a'?'進階':'初階';
+const ls={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
+const getName=()=>ls.get('gfName'),CLASS=()=>ls.get('seaClass');
+(()=>{const q=new URLSearchParams(location.search),c=(q.get('class')||q.get('班')||'').trim().slice(0,20);if(c)ls.set('seaClass',c);})();
+let S;
+function freshS(){return {v:1,lv:'b',st:{b:{},a:{}},miss:{b:{},a:{}},sound:1,auto:0,openAll:0,extra:{}};}
+function load(){let d={};try{d=JSON.parse(ls.get(SKEY)||'{}')||{};}catch(e){}S=Object.assign(freshS(),d);['st','miss'].forEach(k=>S[k]=Object.assign({b:{},a:{}},S[k]));}
+const save=()=>ls.set(SKEY,JSON.stringify(S));
+load();
+let actx=null;
+function tone(f,d,t='triangle',v=.13,w=0){if(!S.sound)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain(),n=actx.currentTime+w;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(actx.destination);o.start(n);o.stop(n+d+.05);}catch(e){}}
+const SFX={click:()=>tone(620,.08),good:()=>{tone(660,.12);tone(990,.2,'triangle',.13,.1);},bad:()=>tone(210,.2,'sine',.12),win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,'triangle',.13,i*.12))};
+function speak(t){if(!('speechSynthesis' in window)||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(readable(t));u.lang='zh-TW';u.rate=.88;speechSynthesis.speak(u);}catch(e){}}
+const hush=()=>{try{speechSynthesis.cancel();}catch(e){}};
+const stars=n=>`<span class="stars" aria-label="${n} 顆星">${[0,1,2].map(i=>`<i class="${i<n?'on':''}">★</i>`).join('')}</span>`;
+const starOf=m=>m===0?3:m<=2?2:1;
+function show(id){hush();$$('.screen').forEach(s=>s.hidden=s.id!==id);scrollTo(0,0);}
+const dlg=(id,on=true)=>{const d=$('#'+id);if(on){if(!d.open)d.showModal();}else d.close();};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){SFX.click();dlg(c.dataset.close,false);}});
+/* 開始畫面 */
+function renderTitle(){$('#nameInput').value=getName();$('#clsInput').value=CLASS();$$('#lvPick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lv));}
+$$('#lvPick button').forEach(b=>b.onclick=()=>{SFX.click();S.lv=b.dataset.l;save();renderTitle();});
+$('#startForm').onsubmit=e=>{e.preventDefault();const n=$('#nameInput').value.trim();
+  if(!n){SFX.bad();$('#nameErr').hidden=false;$('#nameInput').focus();return;}$('#nameErr').hidden=true;ls.set('gfName',n);ls.set('seaClass',$('#clsInput').value.trim());SFX.click();goMap();};
+/* 設定 */
+function openOpt(){$('#ckSound').checked=!!S.sound;$('#ckAuto').checked=!!S.auto;$('#ckOpen').checked=!!S.openAll;dlg('optDlg');}
+$$('[data-opt]').forEach(b=>b.onclick=()=>{SFX.click();openOpt();});
+$('#ckSound').onchange=e=>{S.sound=e.target.checked?1:0;save();};$('#ckAuto').onchange=e=>{S.auto=e.target.checked?1:0;save();};
+$('#ckOpen').onchange=e=>{S.openAll=e.target.checked?1:0;save();if(!$('#map').hidden)renderMap();};
+let arm=0;$('#resetBtn').onclick=()=>{const b=$('#resetBtn');if(!arm){arm=1;b.textContent='再按一次就清除';setTimeout(()=>{arm=0;b.textContent='清除紀錄，重新開始';},3000);return;}
+  const k={lv:S.lv,sound:S.sound,auto:S.auto};S=Object.assign(freshS(),k);save();arm=0;b.textContent='清除紀錄，重新開始';dlg('optDlg',false);renderTitle();show('title');};
+/* 學習單與繳交 */
+const missIds=m=>Object.entries(m||{}).filter(([,v])=>!v.fix).map(([k])=>k);
+const myData=()=>({name:getName(),cls:CLASS(),lv:S.lv,st:S.st[S.lv],miss:missIds(S.miss[S.lv])});
+const sumSt=st=>Object.values(st||{}).reduce((a,b)=>a+(+b||0),0);
+const dayOf=D=>{const d=D.date?new Date(D.date):new Date();return isNaN(d)?String(D.date).split(' ')[0]:`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`;};
+const sheetHead=D=>`<h1>${GAME}　學習單</h1><div class="ps-info"><span>姓名／座號：<u>${esc(D.name)||'　　　　　　'}</u></span><span>班級／組別：<u>${esc(D.cls)||'　　　　'}</u></span><span>程度：<b>${LVN(D.lv)}</b></span><span>日期：${dayOf(D)}</span></div>`;
+const SIGN='<div class="ps-sign"><span>老師簽名：＿＿＿＿＿＿＿＿</span><span>家長簽名：＿＿＿＿＿＿＿＿</span></div>';
+function openSheet(){$('#sheetPaper').innerHTML=sheetHTML(myData());$('#sendCls').value=CLASS();$('#sheetNote').textContent='';const b=$('#sheetSend');b.disabled=false;b.textContent='繳交給老師';dlg('sheetDlg');}
+$$('[data-sheet]').forEach(b=>b.onclick=()=>{SFX.click();openSheet();});
+$('#sendCls').oninput=e=>{ls.set('seaClass',e.target.value.trim());$('#sheetPaper').innerHTML=sheetHTML(myData());};
+function doPrint(h){$('#printSheet').innerHTML=h;try{window.print();}catch(e){}}
+$('#sheetPrint').onclick=()=>{SFX.click();doPrint(`<div class="sheet">${sheetHTML(myData())}</div>`);};
+const FORMURL='https://docs.google.com/forms/d/e/1FAIpQLSfQ60iyf0pPVNGZ4WtjIMOGsbsdFXw-I24MgXik0r_FL9gLeQ/formResponse';
+const FE={cls:'entry.2097628418',name:'entry.355923259',game:'entry.277465241',lv:'entry.1478443017',star:'entry.933828528',cr:'entry.2071339863',st:'entry.86101250',miss:'entry.1588930193'};
+$('#sheetSend').onclick=async()=>{const D=myData(),note=$('#sheetNote');
+  if(!D.name){SFX.bad();note.textContent='請先回到開始畫面，填好姓名／座號再繳交。';return;}
+  if(!D.cls){SFX.bad();note.textContent='請先填好班級／組別，再按繳交。';$('#sendCls').focus();return;}
+  const b=$('#sheetSend');b.disabled=true;b.textContent='傳送中…';const f=new URLSearchParams(),x=sendInfo(D);
+  f.append(FE.cls,D.cls);f.append(FE.name,D.name);f.append(FE.game,GAME);f.append(FE.lv,LVN(D.lv));f.append(FE.star,x.star);f.append(FE.cr,x.cr);f.append(FE.st,JSON.stringify({st:D.st}));f.append(FE.miss,JSON.stringify(D.miss));
+  try{await fetch(FORMURL,{method:'POST',mode:'no-cors',body:f});SFX.win();b.textContent='已送出 ✓';note.textContent=`已經送出了（${new Date().toLocaleTimeString('zh-TW')}）。之後進步了，可以再交一次。`;}
+  catch(e){SFX.bad();b.disabled=false;b.textContent='再試一次';note.textContent='沒有網路，傳送失敗。請連上網路再按一次。';}};
+/* 老師專區：匯入表單回覆 CSV，一次印全班 */
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else if(c==='"')q=true;else if(c===','){r.push(f);f='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f='';}else f+=c;}if(f||r.length){r.push(f);rows.push(r);}return rows.filter(x=>x.some(v=>v));}
+let TD=[];
+function loadCSV(text){const rows=parseCSV(text.replace(/^\uFEFF/,'')),h=(rows[0]||[]).map(x=>x.trim()),ix=n=>h.findIndex(x=>x.includes(n)),I={cls:ix('班級'),name:ix('姓名'),game:ix('遊戲'),lv:ix('程度'),st:ix('關卡'),miss:ix('錯題')},m=new Map();
+  rows.slice(1).forEach(r=>{if(r[I.game]!==GAME||!r[I.name])return;let st={},miss=[];try{st=JSON.parse(r[I.st]).st||{};}catch(e){}try{miss=JSON.parse(r[I.miss])||[];}catch(e){}
+    const x={date:r[0],cls:(r[I.cls]||'').trim(),name:r[I.name].trim(),lv:(r[I.lv]||'').includes('進')?'a':'b',st,miss:miss.filter(v=>typeof v==='string')};m.set(x.cls+'|'+x.name+'|'+x.lv,x);});TD=[...m.values()];}
+$('#teachBtn').onclick=()=>{SFX.click();dlg('optDlg',false);dlg('teachDlg');};
+$('#tFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{loadCSV(String(rd.result));$('#tInfo').textContent=TD.length?`找到 ${TD.length} 份（每人每個程度只留最新一份）：`+TD.map(x=>x.name).join('、'):`這個檔案裡沒有「${GAME}」的學習單。`;$('#tPrint').disabled=!TD.length;};rd.readAsText(f,'utf-8');};
+$('#tPrint').onclick=()=>{SFX.click();doPrint(TD.map(x=>`<div class="pg sheet">${sheetHTML(x)}</div>`).join(''));};
+
+const NC=CAMP.length,stOf=i=>S.st[S.lv][i]||0,done=()=>CAMP.filter((c,i)=>stOf(i)>0).length;
+const POS=[[11,88],[27,90],[43,88],[60,90],[77,87],[80,69],[63,67],[46,66],[29,67],[37,47],[56,45],[50,25]];
+function mtn(n,labels){const P=POS.map(([x,y])=>[x*10,y*6.2]);let s='<rect width="1000" height="620" fill="#f4c9a0"/><rect width="1000" height="260" fill="#f0b48c"/><circle cx="800" cy="120" r="52" fill="#fff0c9"/><path d="M0 330 150 210 260 300 400 150 520 260 700 170 840 280 1000 200V620H0Z" fill="#a78fb4"/>';
+  s+='<path d="M-20 620 90 520 200 450 270 345 350 262 420 160 500 52 585 165 640 250 730 330 820 400 900 480 1020 560V620Z" fill="#4d5190"/><path d="M500 52 585 165 548 150 520 185 492 150 462 180 420 160Z" fill="#fffefa"/><path d="M500 52 585 165 640 250 730 330 820 400 900 480 1020 560V620H560L600 420 540 300Z" fill="#3a3c78" opacity=".55"/>';
+  s+=`<polyline points="${P.map(p=>p.join()).join(' ')}" fill="none" stroke="#f7dcb4" stroke-width="9" stroke-linejoin="round" stroke-dasharray="4 16" stroke-linecap="round"/>`;
+  [[40,565],[180,600],[350,598],[520,600],[690,602],[930,585],[960,600]].forEach(([x,y])=>s+=`<path d="M${x} ${y-54}l20 34h-12l16 26h-48l16-26h-12Z" fill="#23574a"/>`);
+  if(labels)P.forEach((p,i)=>{if(i<n)s+=`<path d="M${p[0]} ${p[1]}v-52" stroke="#26253a" stroke-width="5"/><path d="M${p[0]} ${p[1]-52}l34 12-34 12Z" fill="${['#d8572a','#e2961a','#fffefa'][i%3]}"/>`;});
+  return `<svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}</svg>`;}
+$('#art').innerHTML=mtn(12,1);$('#mtn').innerHTML=mtn(0);
+function goMap(){renderMap();show('map');}
+function renderMap(){const nx=[...Array(NC).keys()].find(i=>!stOf(i));$('#mTtl').textContent=`${getName()}（${LVN(S.lv)}）旗子 ${done()} / ${NC}　★ ${sumSt(S.st[S.lv])} / ${NC*3}`;
+  $('#camps').innerHTML=CAMP.map((c,i)=>`<button type="button" class="camp${i===nx?' next':''}${stOf(i)?' done':''}" data-i="${i}" style="left:${POS[i][0]}%;top:${POS[i][1]}%">${/選/.test(c.no)?'自學'+c.no.replace('選','選文'):'第'+c.no+'課'}<small>${c.n}</small>${stars(stOf(i))}</button>`).join('');
+  $$('.camp').forEach(b=>b.onclick=()=>{SFX.click();const i=+b.dataset.i;run({t:`${b.firstChild.textContent}　${CAMP[i].n}`,ids:CAMP[i].q.map((_,k)=>i+'-'+k),camp:i});});
+  const m=missIds(S.miss[S.lv]);$('#goMiss').disabled=!m.length;$('#missN').textContent=m.length?`還有 ${m.length} 題要再練`:'現在沒有錯題';}
+$('#mHome').onclick=()=>{SFX.click();renderTitle();show('title');};$('#pBack').onclick=()=>{SFX.click();goMap();};
+$('#goTop').onclick=()=>{SFX.click();const a=[];CAMP.forEach((c,i)=>c.q.forEach((_,k)=>a.push(i+'-'+k)));run({t:'山頂挑戰',ids:shuffle(a).slice(0,10),top:1});};
+$('#goMiss').onclick=()=>{SFX.click();run({t:'錯題再練',ids:shuffle(missIds(S.miss[S.lv])).slice(0,10)});};
+$('#goPair').onclick=()=>{SFX.click();pairs();};
+const get=id=>{const [i,k]=id.split('-').map(Number);return CAMP[i]&&CAMP[i].q[k];};
+let R=null;
+function run(r){R=Object.assign({k:0,miss:0},r);$('#pTtl').textContent=R.t;show('play');ask();}
+const tellK=q=>q.t==='字音'?'畫底線的字，注音是哪一個？':q.t==='字形'?'框框裡的注音，要寫哪一個字？':q.q;
+function ask(){const id=R.ids[R.k],q=get(id);R.w=0;R.lock=false;$('#dots').innerHTML=R.ids.map((_,j)=>`<i class="${j<R.k?'ok':j===R.k?'cur':''}"></i>`).join('');
+  const w=q.p?`<div class="word">${esc(q.p).split(esc(q.c)).join(q.t==='字音'?`<b>${esc(q.c)}</b>`:`<b class="zh">${esc(q.c)}</b>`)}</div>`:'';
+  $('#qc').innerHTML=`<div class="top"><p><span class="kind">${q.t}</span>${esc(tellK(q))}</p>${q.t==='注釋'&&q.r?'<button class="say" type="button" id="say" aria-label="唸題目">🔊</button>':''}</div>${w}<div class="opts${q.p?' two':''}${q.t==='字形'?' zi':''}">${shuffle(q.o.slice(0,S.lv==='b'?3:4)).map(o=>`<button type="button" class="opt">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb" role="status"></p><div class="row" id="nx"></div>`;
+  const rd=()=>speak(q.q+'。'+$$('.opt').map(b=>b.textContent).join('，'));if($('#say')){$('#say').onclick=rd;if(S.auto)rd();}
+  $$('.opt').forEach(b=>b.onclick=()=>{if(R.lock)return;const m=S.miss[S.lv];
+    if(b.textContent===q.o[0]){R.lock=true;SFX.good();b.classList.add('right');if(m[id]&&!R.w)m[id].fix=1;save();$('#fb').className='fb good';$('#fb').textContent='答對了！'+q.e;
+      $('#nx').innerHTML=`<button class="btn big" type="button">${R.k<R.ids.length-1?'下一題':'完成'}</button>`;const n=$('#nx button');n.onclick=()=>{SFX.click();R.k++;R.k<R.ids.length?ask():fin();};n.focus({preventScroll:true});}
+    else{SFX.bad();b.classList.add('wrong');b.disabled=true;R.miss++;R.w++;m[id]={n:((m[id]||{}).n||0)+1,fix:0};save();$('#fb').className='fb bad';
+      $('#fb').textContent=q.t==='字形'?'不是這個字。看看部首，想想這個詞和什麼有關。':q.t==='字音'?'不是這個音。把整個詞唸一次，再選。':'不是這個意思。把詞語放回句子裡，再想一想。';}});}
+function fin(){let h='',extra='';if(R.camp!==undefined){const s=starOf(R.miss),had=stOf(R.camp)>0;S.st[S.lv][R.camp]=Math.max(stOf(R.camp),s);save();h=`<h2>${had?'又到了一次這個營地！':'插上旗子了！'}</h2>${stars(s)}<p>答錯 ${R.miss} 次。${done()===NC?'12 支旗子都插滿了，你登上山頂了！':`還有 ${NC-done()} 個營地。`}</p>`;}
+  else if(R.top){const g=R.ids.length-R.miss,sc=Math.max(0,g);S.extra.top=Math.max(S.extra.top||0,sc);save();h=`<h2>山頂挑戰完成！</h2><p>10 題，答錯 ${R.miss} 次。</p>`;}
+  else h=`<h2>錯題練完了！</h2><p>一次就答對的題目，會從錯題裡拿掉。</p>`;
+  SFX.win();$('#dots').innerHTML='';const nx=R.camp!==undefined?[...Array(NC).keys()].find(i=>!stOf(i)):undefined;
+  $('#qc').innerHTML=`<div class="fin">${mtn(done(),1)}${h}<div class="row"><button class="btn big" type="button" id="fm">回山腳地圖</button><button class="btn line" type="button" id="fa">再玩一次</button><button class="btn line" type="button" id="fs">學習單・繳交</button></div></div>`;
+  $('#fm').onclick=()=>{SFX.click();goMap();};$('#fa').onclick=()=>{SFX.click();if(R.top)$('#goTop').onclick();else if(R.camp===undefined)goMap();else run({t:R.t,ids:R.ids,camp:R.camp});};$('#fs').onclick=()=>{SFX.click();openSheet();};}
+/* 注釋配對 */
+function pairs(){const all=[];CAMP.forEach(c=>c.q.forEach(q=>{if(q.w)all.push(q);}));const p=shuffle(all).slice(0,6),n={};let sel=null,ok=0,bad=0;$('#pTtl').textContent='注釋配對';$('#dots').innerHTML='';show('play');
+  $('#qc').innerHTML=`<div class="top"><p>先點左邊的詞語，再點右邊的意思。</p></div><div class="pair"><div class="col">${shuffle(p).map(q=>`<button type="button" data-w="${esc(q.w)}">${esc(q.w)}</button>`).join('')}</div><div class="col">${shuffle(p).map(q=>`<button type="button" data-m="${esc(q.w)}">${esc(q.m)}</button>`).join('')}</div></div><p class="fb" id="fb" role="status"></p><div class="row" id="nx"></div>`;
+  $$('[data-w]').forEach(b=>b.onclick=()=>{SFX.click();$$('[data-w]').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel=b;});
+  $$('[data-m]').forEach(b=>b.onclick=()=>{if(!sel){$('#fb').className='fb bad';$('#fb').textContent='先點左邊的詞語。';return;}const q=p.find(x=>x.w===sel.dataset.w);
+    if(b.dataset.m===sel.dataset.w){SFX.good();[b,sel].forEach(x=>{x.classList.remove('on');x.classList.add('ok');x.disabled=true;});sel=null;ok++;$('#fb').className='fb good';$('#fb').textContent=q.e;
+      if(ok===6){SFX.win();$('#nx').innerHTML='<button class="btn big" type="button" id="pa">再配 6 組</button><button class="btn line" type="button" id="pm">回山腳地圖</button>';$('#fb').textContent=q.e+` 全部配對完成，配錯 ${bad} 次。`;$('#pa').onclick=()=>{SFX.click();pairs();};$('#pm').onclick=()=>{SFX.click();goMap();};}}
+    else{SFX.bad();bad++;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),600);$('#fb').className='fb bad';$('#fb').textContent='不是這一個，再找找看。';}});}
+/* 學習單 */
+function sheetHTML(D){const it=(D.miss||[]).map(id=>({id,q:get(id)})).filter(x=>x.q),row=a=>`<tr>${a.map(i=>`<th>${CAMP[i].no}　${CAMP[i].n}</th>`).join('')}</tr><tr>${a.map(i=>{const n=+D.st[i]||0;return `<td>${'★'.repeat(n)+'☆'.repeat(3-n)}</td>`;}).join('')}</tr>`;
+  const say=q=>q.p?(q.t==='字音'?`「${q.p}」的「${q.c}」注音`:`「${q.p}」的「${q.c}」國字`):`「${q.w}」的意思`;
+  return sheetHead(D)+`<p class="ps-sum">旗子 ${Object.values(D.st).filter(v=>v>0).length} / ${NC} 支　・　星星 ${sumSt(D.st)} / ${NC*3} 顆</p><table class="ps-t">${[0,4,8].map(k=>row([k,k+1,k+2,k+3])).join('')}</table>
+  <h2>錯題訂正</h2>${it.length?`<table class="ps-t"><tr><th style="width:18%">課文</th><th>題目</th><th style="width:22%">正確答案</th><th style="width:24%">再寫一次</th></tr>${it.map(x=>`<tr><td>${CAMP[+x.id.split('-')[0]].n}</td><td class="l">${esc(say(x.q))}</td><td>${esc(x.q.m||x.q.o[0])}</td><td></td></tr>`).join('')}</table>`:'<p class="ps-line">現在沒有要訂正的題目。</p>'}
+  <h2>造句練習</h2><p class="ps-line">我選的詞語：＿＿＿＿＿＿　意思：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p><p class="ps-line">我的句子：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p>`+SIGN;}
+const sendInfo=D=>({star:`${sumSt(D.st)} / ${NC*3} 顆`,cr:`旗子 ${Object.values(D.st).filter(v=>v>0).length} / ${NC} 支`});
+renderTitle();
+</script></body></html>
