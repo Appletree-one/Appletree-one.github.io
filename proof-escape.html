@@ -706,7 +706,7 @@ $('#sheetSend').onclick=async()=>{const D=myData();
   const b=$('#sheetSend');b.disabled=true;b.textContent='傳送中…';let got=0,rooms=0;for(let i=0;i<=NR;i++){got+=+(D.st[i]||0);if(i<NR&&D.st[i]>0)rooms++;}
   const f=new URLSearchParams();f.append(FE.cls,D.cls);f.append(FE.name,D.name);f.append(FE.game,GAME);f.append(FE.lv,LVN(D.lv));
   f.append(FE.star,`${got} / ${(NR+1)*3} 顆`);f.append(FE.cr,`${D.st[NR]>0?'已逃出':'未逃出'}，房間 ${rooms} / ${NR}`);f.append(FE.st,JSON.stringify({st:D.st}));f.append(FE.miss,JSON.stringify(D.miss));
-  try{await fetch(FORMURL,{method:'POST',mode:'no-cors',body:f});SFX.win();b.textContent='已繳交 ✓';$('#sheetNote').textContent=`已經交給老師了（${new Date().toLocaleTimeString()}）。之後進步了，可以再交一次。`;}
+  try{await fetch(FORMURL,{method:'POST',mode:'no-cors',body:f});SFX.win();b.textContent='已送出 ✓';$('#sheetNote').textContent=`已經送出了（${new Date().toLocaleTimeString()}）。之後進步了，可以再交一次。`;}
   catch(e){SFX.bad();b.disabled=false;b.textContent='再試一次';$('#sheetNote').textContent='沒有網路，傳送失敗。請連上網路再按一次。';}};
 
 /* ===== 老師：全班學習單 ===== */

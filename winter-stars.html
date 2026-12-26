@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>寒假集星卡｜蘋果樹教室</title><meta name="description" content="選自己的組別，完成寒假的遊戲任務，集滿蘋果，開學交學習單。">
+<style>
+:root{--ink:#2b2a33;--soft:#605d6b;--bg:#e4eef3;--card:#fffdf8;--main:#8f2f34;--line:#bccdd6;--focus:#1d6fa8;--star:#d98c14;--ok:#22744f}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "jf-openhuninn-2.1","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:4px solid var(--focus);outline-offset:2px}
+main{max-width:980px;margin:auto;padding:20px 16px 48px}h1{font-size:clamp(38px,7vw,60px);line-height:1.15;margin:0;color:var(--main)}.lead{margin:6px 0 16px}
+.me{display:grid;grid-template-columns:1fr 2fr;gap:16px;background:var(--card);border-radius:18px;padding:18px 20px}.me label,.me b{font-weight:800;display:block}.me input{display:block;width:100%;margin-top:4px;padding:10px 14px;border:2.5px solid var(--line);border-radius:12px;background:#fff;color:#222}
+.gp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}.gp button{min-height:50px;border:2.5px solid var(--line);border-radius:12px;background:#fff;color:#222;font-weight:800;padding:4px}.gp button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+.tree{display:block;width:100%;max-height:300px;margin:14px 0 4px}.sum{text-align:center;font-weight:800;font-size:23px;margin:0 0 12px}
+.ms{list-style:none;margin:0;padding:0;display:grid;gap:12px}.ms li{display:grid;grid-template-columns:168px 1fr auto;gap:6px 18px;align-items:center;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:12px 16px}.ms li.ok{border-color:var(--ok)}
+.ms img{width:168px;height:94px;border-radius:10px;display:block}.ms h2{font-size:23px;margin:0;line-height:1.35}.ms p{margin:0;color:var(--soft);font-size:17px}.pg{height:14px;border-radius:7px;background:#e3e4e0;overflow:hidden;margin-top:6px}.pg i{display:block;height:100%;background:var(--star)}.ok .pg i{background:var(--ok)}
+.btn{display:inline-block;text-align:center;min-height:50px;padding:9px 22px;border-radius:12px;border:2.5px solid var(--main);background:var(--main);color:#fff;font-weight:800;text-decoration:none}.btn.line{background:var(--card);color:var(--main)}.btn:disabled{opacity:.5}.ck{display:flex;gap:10px;align-items:center;font-weight:800;margin-top:4px}.ck input{width:26px;height:26px;accent-color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}.note{text-align:center;color:var(--soft);font-size:17px;min-height:1.6em}
+@media(max-width:700px){.me{grid-template-columns:1fr}.gp{grid-template-columns:1fr 1fr}.ms li{grid-template-columns:104px 1fr}.ms img{width:104px;height:58px}.ms .btn{grid-column:1/-1}}
+#print{display:none}@media print{@page{size:A4;margin:14mm}body{background:#fff;font-size:15px}main{display:none}#print{display:block;color:#000}#print h1{font-size:28px;text-align:center;color:#000}#print table{width:100%;border-collapse:collapse;margin:12px 0}#print th,#print td{border:1px solid #555;padding:9px 8px;text-align:left}#print .l{line-height:2.4;margin:6px 0}}
+</style></head><body><main>
+<h1>寒假集星卡</h1><p class="lead">選你的組別。每完成一個任務，蘋果樹就會長出一顆蘋果。</p>
+<div class="me"><label>姓名／座號<input id="nm" maxlength="20" autocomplete="off" placeholder="例：12 王小明"></label><div><b>組別</b><div class="gp" id="gp"></div></div></div>
+<div id="card" hidden><div id="tree"></div><p class="sum" id="sum" role="status"></p><ul class="ms" id="ms"></ul>
+<div class="row"><button class="btn" type="button" id="send">繳交給老師</button><button class="btn line" type="button" id="prt">列印集星卡</button></div></div><p class="note" id="note" role="status">先選組別。</p>
+</main><div id="print"></div>
+<script>
+'use strict';
+/* ===== 老師可以改這裡：每組的任務 =====
+   f 遊戲檔名（不用 .html）、name 名稱、t 說明；
+   k 是遊戲的存檔名稱、goal 是要拿到幾顆星。沒有 k 的遊戲不會記星星，學生玩完自己打勾。 */
+const GROUPS={
+ '一數學':[{f:'equation-town',name:'方程式小鎮',t:'一元一次方程式應用問題',k:'eqTown1',goal:15},{f:'cat-detective',name:'偵探貓找真兇',t:'一元一次方程式，玩完一輪'},{f:'cat-testimony',name:'偵探貓證詞翻譯',t:'用文字列式，玩完一輪'},{f:'lele-run',name:'樂樂同類項跑酷',t:'同類項，跑完一次'}],
+ '二(B)數學':[{f:'factor-treasure',name:'海底藏寶箱',t:'因式分解',k:'seaState',goal:18},{f:'deep-lock',name:'深海密碼鎖',t:'一元二次方程式',k:'deepState',goal:18},{f:'volcano-temple',name:'海底火山神殿',t:'配方法與公式解',k:'templeState',goal:12}],
+ '三(A)數學':[{f:'triangle-park',name:'三角公園',t:'3-2 三角形的心',k:'triPark1',goal:10},{f:'proof-escape',name:'推理密室',t:'3-1 推理證明',k:'proofEscape1',goal:12},{f:'factor-treasure',name:'海底藏寶箱',t:'複習因式分解',k:'seaState',goal:12},{f:'store-sequence',name:'超商數列店長',t:'複習數列與級數',k:'seqState',goal:12}],
+ '三(B)國文':[{f:'word-mountain',name:'字音字形登山隊',t:'九上 12 課字音、字形、注釋',k:'wordMtn1',goal:24},{f:'cat-hero',name:'貓俠修煉記',t:'生於憂患死於安樂',k:'mengState',goal:12},{f:'true-mirror',name:'鏡子說真話',t:'鄒忌諷齊王納諫',k:'zouState',goal:12},{f:'hobby-collector',name:'癖好收藏家',t:'人不可以無癖',k:'piState',goal:12}]
+};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+let W={g:'',ck:{}};try{W=Object.assign(W,JSON.parse(get('winterStar1')||'{}'));}catch(e){}const save=()=>set('winterStar1',JSON.stringify(W));
+/* 讀遊戲自己的存檔：初階、進階的星星加起來 */
+function starsOf(k){try{const s=JSON.parse(get(k)||'{}'),src=s.p?[s.p.b&&s.p.b.st,s.p.a&&s.p.a.st]:[s.st&&s.st.b,s.st&&s.st.a];return src.reduce((a,o)=>a+Object.values(o||{}).reduce((x,y)=>x+(+y||0),0),0);}catch(e){return 0;}}
+const state=()=>(GROUPS[W.g]||[]).map(m=>{const n=m.k?starsOf(m.k):0,ck=!!W.ck[W.g+'/'+m.f];return {...m,n,done:m.k?n>=m.goal:ck,ck};});
+function tree(d,N){const P=[[250,120],[350,88],[455,125],[385,170],[300,180]];return `<svg class="tree" viewBox="0 0 700 300" aria-hidden="true"><path d="M0 262Q170 236 350 258T700 250V300H0Z" fill="#fff"/><path d="M335 262Q342 200 336 150h30Q360 205 372 262Z" fill="#7a5230"/><circle cx="262" cy="130" r="62" fill="#4b8a5c"/><circle cx="350" cy="92" r="76" fill="#569a68"/><circle cx="440" cy="130" r="62" fill="#4b8a5c"/><circle cx="350" cy="152" r="60" fill="#569a68"/>${[[80,60],[150,130],[60,190],[590,50],[640,140],[540,200],[190,40],[520,90]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#fff"/>`).join('')}${P.slice(0,N).map(([x,y],i)=>i<d?`<circle cx="${x}" cy="${y}" r="19" fill="#c8322f"/><path d="M${x} ${y-17}q2-10 9-13" stroke="#5a3a1c" stroke-width="4" fill="none"/>`:`<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/>`).join('')}</svg>`;}
+$('#gp').innerHTML=Object.keys(GROUPS).map(g=>`<button type="button" data-g="${g}">${g}</button>`).join('');
+document.querySelectorAll('#gp button').forEach(b=>b.onclick=()=>{W.g=b.dataset.g;save();set('seaClass',W.g);$('#note').textContent='';draw();});
+$('#nm').value=get('gfName');$('#nm').oninput=e=>set('gfName',e.target.value.trim());
+function draw(){document.querySelectorAll('#gp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===W.g));const s=state();$('#card').hidden=!s.length;if(!s.length)return;$('#note').textContent=$('#note').textContent==='先選組別。'?'':$('#note').textContent;const d=s.filter(m=>m.done).length;
+  $('#tree').innerHTML=tree(d,s.length);$('#sum').textContent=d===s.length?`${s.length} 顆蘋果都長出來了！記得按「繳交給老師」。`:`完成 ${d} 個任務，還有 ${s.length-d} 個。`;
+  $('#ms').innerHTML=s.map(m=>`<li class="${m.done?'ok':''}"><img src="${m.f}.webp" alt="" width="560" height="315"><div><h2>${m.name}</h2><p>${m.t}</p>${m.k?`<p>★ ${m.n} 顆，目標 ${m.goal} 顆</p><div class="pg"><i style="width:${Math.min(100,m.n/m.goal*100)}%"></i></div>`:`<label class="ck"><input type="checkbox" data-f="${m.f}" ${m.ck?'checked':''}>我玩完了</label>`}</div><a class="btn" href="${m.f}.html">${m.done?'再玩一次':'去玩'}</a></li>`).join('');
+  document.querySelectorAll('[data-f]').forEach(c=>c.onchange=()=>{W.ck[W.g+'/'+c.dataset.f]=c.checked;save();draw();});}
+addEventListener('pageshow',draw);document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw();});
+$('#prt').onclick=()=>{const s=state();$('#print').innerHTML=`<h1>寒假集星卡</h1><p class="l">姓名／座號：<b>${esc(get('gfName'))||'＿＿＿＿＿＿'}</b>　　組別：<b>${esc(W.g)}</b></p><table><tr><th>任務</th><th>內容</th><th>目標</th><th>目前</th><th>完成</th><th>家長簽名</th></tr>${s.map(m=>`<tr><td>${m.name}</td><td>${m.t}</td><td>${m.k?`★ ${m.goal} 顆`:'玩完一輪'}</td><td>${m.k?`★ ${m.n} 顆`:''}</td><td>${m.done?'✓':'☐'}</td><td></td></tr>`).join('')}</table><p class="l">我最喜歡的遊戲：＿＿＿＿＿＿＿＿　因為：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p><p class="l">我還想再練習的內容：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p><p class="l">老師簽名：＿＿＿＿＿＿＿＿</p>`;print();};
+/* 繳交：用和遊戲同一份表單 */
+const URLF='https://docs.google.com/forms/d/e/1FAIpQLSfQ60iyf0pPVNGZ4WtjIMOGsbsdFXw-I24MgXik0r_FL9gLeQ/formResponse';
+$('#send').onclick=async()=>{const nm=get('gfName'),b=$('#send'),s=state();if(!nm){$('#note').textContent='請先填姓名，再按繳交。';$('#nm').focus();return;}b.disabled=true;b.textContent='傳送中…';
+  const f=new URLSearchParams(),d=s.filter(m=>m.done).length;[['entry.2097628418',W.g],['entry.355923259',nm],['entry.277465241','寒假集星卡'],['entry.1478443017','－'],['entry.933828528',`${s.reduce((a,m)=>a+m.n,0)} 顆`],['entry.2071339863',`任務 ${d} / ${s.length}`],['entry.86101250',JSON.stringify(Object.fromEntries(s.map(m=>[m.name,m.k?m.n:(m.ck?'玩完了':'還沒')])))],['entry.1588930193','[]']].forEach(([k,v])=>f.append(k,v));
+  try{await fetch(URLF,{method:'POST',mode:'no-cors',body:f});b.textContent='已送出 ✓';$('#note').textContent=`已經送出了（${new Date().toLocaleTimeString('zh-TW')}）。`;setTimeout(()=>{b.disabled=false;b.textContent='繳交給老師';},6000);}catch(e){b.disabled=false;b.textContent='再試一次';$('#note').textContent='沒有網路，傳送失敗。請連上網路再按一次。';}};
+</script></body></html>
