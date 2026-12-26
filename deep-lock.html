@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>深海密碼鎖</title>
 <style>
@@ -302,7 +302,7 @@ img{-webkit-user-drag:none}
 #sheetPaper .ps-brk{border-top:2px dashed #999;margin-top:18px;padding-top:14px}
 #sheetBox{width:860px;max-height:760px;padding:18px 22px;background:rgba(11,61,107,.88)}
 #sheetBox h3{color:#fff;text-shadow:none}
-#sheetPaper{background:#fff;border-radius:6px;padding:26px 34px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-height:600px;overflow:auto}
+#sheetPaper{background:#fff;border-radius:6px;padding:26px 34px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-height:570px;overflow:auto}
 @media print{
   @page{size:A4 portrait;margin:14mm}
   html,body{height:auto;overflow:visible;background:#fff}
@@ -421,7 +421,7 @@ img{-webkit-user-drag:none}
     <button class="x-close" data-close="sheetModal" aria-label="關閉">×</button>
     <h3 style="margin-bottom:10px">學習單</h3>
     <div id="sheetPaper" class="sheet"></div>
-    <div class="btnrow" style="margin-top:14px"><button class="btn blue" id="sheetSend" style="display:none">繳交給老師</button><button class="btn" id="sheetPrint">列印</button><button class="btn white" data-close="sheetModal">關閉</button></div>
+    <div class="btnrow" style="margin-top:14px"><label style="font-weight:900;color:#fff;display:inline-flex;align-items:center;gap:8px">班級／組別<input id="sendCls" maxlength="20" autocomplete="off" placeholder="例：三(A)數學" style="font:inherit;font-weight:900;color:#222;background:#fff;width:170px;padding:8px 10px;border:3px solid #2b6cb0;border-radius:10px;user-select:text;-webkit-user-select:text"></label><button class="btn blue" id="sheetSend">繳交給老師</button><button class="btn" id="sheetPrint">列印</button><button class="btn white" data-close="sheetModal">關閉</button></div>
     <div class="note" id="sheetNote" style="text-align:center;margin-top:8px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)"></div>
   </div></div>
 
@@ -926,24 +926,26 @@ function missGroups(miss,lv){const g=new Map();
     return `<tr><td colspan="4" class="grp">${Z.n}${nm}　<small>${g.get(k).length} 題</small></td></tr>`+g.get(k).map(x=>`<tr><td class="e">${M(esc(x[1]))}</td><td class="e">${M(esc(x[2]))}</td><td class="wst">${esc(x[5]||'—')}</td><td>${x[4]?'✓ 已訂正':'還要練'}</td></tr>`).join('');}).join('');}
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function printSheet(){const D=myData();$('#printSheet').innerHTML=sheetHTML(D);$('#sheetPaper').innerHTML=$('#printSheet').innerHTML;$('#sheetNote').textContent='';
-  const cls=CLASS();$('#sheetSend').style.display=cls?'':'none';$('#sheetSend').disabled=false;$('#sheetSend').textContent=`繳交給老師（${cls}）`;
+  $('#sendCls').value=CLASS();$('#sheetSend').disabled=false;$('#sheetSend').textContent='繳交給老師';
   modal('sheetModal',true);}
 $('#sheetPrint').onclick=()=>{SFX.click();$('#printSheet').innerHTML=$('#sheetPaper').innerHTML;try{window.print();}catch(e){}
   setTimeout(()=>{$('#sheetNote').textContent='如果沒有跳出列印視窗，請從網站上打開遊戲再按一次，或直接把這個畫面截圖。';},800);};
 
-/* ================= 繳交（只有用班級連結打開才會出現） ================= */
+/* ================= 繳交（填好班級／組別就能交） ================= */
 const FORMURL='https://docs.google.com/forms/d/e/1FAIpQLSfQ60iyf0pPVNGZ4WtjIMOGsbsdFXw-I24MgXik0r_FL9gLeQ/formResponse';
 const FE={cls:'entry.2097628418',name:'entry.355923259',game:'entry.277465241',lv:'entry.1478443017',star:'entry.933828528',cr:'entry.2071339863',st:'entry.86101250',miss:'entry.1588930193'};
 const GAME='深海密碼鎖';
 (()=>{try{const q=new URLSearchParams(location.search);const c=(q.get('class')||q.get('班')||'').trim().slice(0,20);if(c)localStorage.setItem('seaClass',c);}catch(e){}})();
 const CLASS=()=>{try{return localStorage.getItem('seaClass')||'';}catch(e){return '';}};
+$('#sendCls').oninput=e=>{try{localStorage.setItem('seaClass',e.target.value.trim());}catch(err){}};
 $('#sheetSend').onclick=async()=>{const D=myData();
   if(!D.name){SFX.bad();$('#sheetNote').textContent='請先回到開始畫面，填好姓名／座號再繳交。';return;}
+  if(!CLASS()){SFX.bad();$('#sheetNote').textContent='請先填好班級／組別，再按繳交。';$('#sendCls').focus();return;}
   const b=$('#sheetSend');b.disabled=true;b.textContent='傳送中…';
   const zs=D.zs.split('').map(Number);let got=0;zs.forEach(z=>[0,1,2].forEach(s=>got+=D.st[stKey(z,s)]||0));
   const f=new URLSearchParams();f.append(FE.cls,CLASS());f.append(FE.name,D.name);f.append(FE.game,GAME);f.append(FE.lv,LVN(D.lv));
   f.append(FE.star,`${got} / ${zs.length*9} 顆`);f.append(FE.cr,`${D.cr} / 24 種`);f.append(FE.st,JSON.stringify({zs:D.zs,st:D.st}));f.append(FE.miss,JSON.stringify(D.miss));
-  try{await fetch(FORMURL,{method:'POST',mode:'no-cors',body:f});SFX.win();b.textContent='已繳交 ✓';$('#sheetNote').textContent=`已經交給老師了（${new Date().toLocaleTimeString()}）。之後進步了，可以再交一次，老師會看到最新的。`;}
+  try{await fetch(FORMURL,{method:'POST',mode:'no-cors',body:f});SFX.win();b.textContent='已送出 ✓';$('#sheetNote').textContent=`已經送出了（${new Date().toLocaleTimeString()}）。之後進步了，可以再交一次，老師會看到最新的。`;}
   catch(e){SFX.bad();b.disabled=false;b.textContent='再試一次';$('#sheetNote').textContent='沒有網路，傳送失敗。請連上網路再按一次。';}};
 
 /* ================= 老師：全班學習單 ================= */
