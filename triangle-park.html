@@ -155,7 +155,7 @@ const dlg=(id,on=true)=>{const d=$('#'+id);if(on){if(!d.open)d.showModal();}else
 document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){SFX.click();dlg(c.dataset.close,false);}});
 /* 開始畫面 */
 function renderTitle(){$('#nameInput').value=getName();$('#clsInput').value=CLASS();$$('#lvPick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lv));}
-$$('#lvPick button').forEach(b=>b.onclick=()=>{SFX.click();S.lv=b.dataset.l;save();renderTitle();});
+$$('#lvPick button').forEach(b=>b.onclick=()=>{SFX.click();S.lv=b.dataset.l;save();{const n=$('#nameInput').value,c=$('#clsInput').value;renderTitle();$('#nameInput').value=n;$('#clsInput').value=c;}});
 $('#startForm').onsubmit=e=>{e.preventDefault();const n=$('#nameInput').value.trim();
   if(!n){SFX.bad();$('#nameErr').hidden=false;$('#nameInput').focus();return;}$('#nameErr').hidden=true;ls.set('gfName',n);ls.set('seaClass',$('#clsInput').value.trim());SFX.click();goMap();};
 /* 設定 */

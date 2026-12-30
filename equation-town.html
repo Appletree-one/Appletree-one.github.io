@@ -690,7 +690,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');i
 /* ================= 開始畫面 ================= */
 function renderTitle(){$('#nameInput').value=getName();$('#clsInput').value=CLASS();
   $$('#lvPick button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lv));}
-$$('#lvPick button').forEach(b=>b.onclick=()=>{SFX.click();S.lv=b.dataset.l;save();renderTitle();});
+$$('#lvPick button').forEach(b=>b.onclick=()=>{SFX.click();S.lv=b.dataset.l;save();{const n=$('#nameInput').value,c=$('#clsInput').value;renderTitle();$('#nameInput').value=n;$('#clsInput').value=c;}});
 $('#nameInput').oninput=e=>{setName(e.target.value.trim());e.target.classList.remove('bad');};
 $('#clsInput').oninput=e=>setClass(e.target.value.trim());
 $('#hotStart').onclick=()=>{ac();const n=$('#nameInput').value.trim();
